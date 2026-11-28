@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>What Is MA-INDAR, and Can Its Alerts Be Faked? | saladin.su</title>
+  <meta name="description" content="Morocco&#x27;s new alert system, the handshakes behind it, and the one hop that runs on trust.">
+  <meta name="author" content="Salah-Eddine Elouali">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="saladin.su">
+  <meta property="og:url" content="https://saladin.su/articles/can-ma-indar-alerts-be-faked/">
+  <link rel="canonical" href="https://saladin.su/articles/can-ma-indar-alerts-be-faked/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="What Is MA-INDAR, and Can Its Alerts Be Faked?">
+  <meta property="og:description" content="Morocco&#x27;s new alert system, the handshakes behind it, and the one hop that runs on trust.">
+  <meta property="og:image" content="https://saladin.su/articles/can-ma-indar-alerts-be-faked/og.png">
+  <meta property="og:image:secure_url" content="https://saladin.su/articles/can-ma-indar-alerts-be-faked/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What Is MA-INDAR, and Can Its Alerts Be Faked?: authenticated hops down to the tower, one unsigned hop to the phone">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is MA-INDAR, and Can Its Alerts Be Faked?">
+  <meta name="twitter:description" content="Morocco&#x27;s new alert system, the handshakes behind it, and the one hop that runs on trust.">
+  <meta name="twitter:image" content="https://saladin.su/articles/can-ma-indar-alerts-be-faked/og.png">
+  <link rel="preload" href="/fonts/space-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/amiri-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/amiri-quran-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  (function(){
+    var boot=function(){ posthog.init('phc_wsYCAzHQBnBMUgHhE3LRDva4bZd11F5nFrwJDp6o51L',{api_host:'https://eu.i.posthog.com'}); };
+    if('requestIdleCallback' in window){ requestIdleCallback(boot,{timeout:3000}); } else { window.addEventListener('load',boot); }
+  })();
+  </script>
+
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What Is MA-INDAR, and Can Its Alerts Be Faked?",
+    "description": "Morocco's new alert system, the handshakes behind it, and the one hop that runs on trust.",
+    "datePublished": "2026-11-28",
+    "author": {
+        "@type": "Person",
+        "name": "Salah-Eddine Elouali",
+        "url": "https://saladin.su/"
+    },
+    "mainEntityOfPage": "https://saladin.su/articles/can-ma-indar-alerts-be-faked/",
+    "publisher": {
+        "@type": "Person",
+        "name": "Salah-Eddine Elouali",
+        "url": "https://saladin.su/"
+    }
+}
+  </script>
+
+  <style>
+    @font-face {
+      font-family: 'Amiri';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('/fonts/amiri-arabic-400.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Amiri Quran';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('/fonts/amiri-quran-arabic-400.woff2') format('woff2');
+    }
+
+    @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; font-display: swap;
+      src: url('/fonts/space-mono-latin-400.woff2') format('woff2'); }
+    * { box-sizing: border-box; }
+    html { background: #000; }
+    body { margin: 0; background: #000; color: #c9c9c9;
+      font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px; line-height: 1.8; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body::before { content: ''; position: fixed; inset: 0; z-index: 5; pointer-events: none;
+      background: url('/noise.png') repeat; opacity: 0.035; }
+    a { color: #9a9a9a; text-decoration-color: #3a3a3a; text-underline-offset: 5px; transition: color .2s ease, text-decoration-color .2s ease; }
+    a:hover, a:focus-visible { color: #fff; text-decoration-color: #9a9a9a; outline: none; }
+    .back { position: fixed; top: 26px; left: clamp(20px, 5vw, 56px); z-index: 10; font-size: 12px; letter-spacing: .1em; text-decoration: none; color: #666; }
+    .back:hover { color: #d8d8d8; }
+    article { max-width: 74ch; margin: 0 auto; padding: clamp(90px, 14vh, 150px) clamp(22px, 6vw, 40px) 90px; }
+    .eyebrow { margin: 0 0 26px; color: #666; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; color: #e6e6e6; font-size: clamp(34px, 5.5vw, 56px); font-weight: 400; letter-spacing: -.04em; line-height: 1.05; }
+    .sub { margin: 16px 0 0; color: #a8a8a8; font-size: 15px; line-height: 1.6; }
+    .dek { margin: 22px 0 0; max-width: 56ch; color: #8f8f8f; font-size: 15px; line-height: 1.7; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 34px 0 0; padding: 18px 0; border-top: 1px solid rgba(255,255,255,.09); border-bottom: 1px solid rgba(255,255,255,.09); color: #6f6f6f; font-size: 11.5px; letter-spacing: .06em; }
+    .reading-note { margin: 14px 0 0; color: #565656; font-size: 11px; letter-spacing: .04em; }
+    .tldr { margin: 44px 0 0; padding: 22px 24px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.015); }
+    .tldr h2 { margin: 0 0 14px; color: #8a8a8a; font-size: 11px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; }
+    .tldr ul { margin: 0; padding: 0; list-style: none; }
+    .tldr li { position: relative; padding: 5px 0 5px 20px; color: #a8a8a8; font-size: 13.5px; line-height: 1.65; }
+    .tldr li::before { content: '\00b7'; position: absolute; left: 4px; color: #555; }
+    h2 { margin: 72px 0 0; color: #dcdcdc; font-size: 21px; font-weight: 400; letter-spacing: -.02em; }
+    h2 .no { color: #4a4a4a; margin-right: 14px; }
+    h3 { margin: 48px 0 0; color: #c4c4c4; font-size: 16px; font-weight: 400; letter-spacing: .01em; }
+    p { margin: 20px 0 0; }
+    strong { color: #dedede; font-weight: 400; }
+    article > ul, article > ol { margin: 20px 0 0; padding-left: 22px; }
+    article > ul li, article > ol li { margin: 8px 0; }
+    article > ol li::marker { color: #555; }
+    pre { margin: 26px 0 0; padding: 18px 20px; overflow-x: auto; border: 1px solid rgba(255,255,255,.08); border-left: 2px solid rgba(255,255,255,.22); background: #070707; font-size: 12.5px; line-height: 1.65; color: #b5b5b5; }
+    code { font-family: inherit; }
+    p code, li code, td code { color: #d0d0d0; font-size: .92em; }
+    .flow { margin: 26px 0 0; padding: 18px 20px; border: 1px dashed rgba(255,255,255,.14); color: #a0a0a0; font-size: 12.5px; line-height: 2; white-space: pre; overflow-x: auto; }
+    table { width: 100%; margin: 26px 0 0; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; color: #7a7a7a; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; font-size: 10.5px; padding: 10px 12px 10px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+    td { padding: 9px 12px 9px 0; border-bottom: 1px solid rgba(255,255,255,.06); color: #a3a3a3; vertical-align: top; }
+    td:first-child { white-space: nowrap; color: #7d7d7d; }
+    blockquote { margin: 30px 0 0; padding-left: 20px; border-left: 2px solid rgba(255,255,255,.2); color: #8d8d8d; }
+    blockquote p { margin: 0; }
+    .move { margin: 44px 0 0; }
+    .move img { display: block; width: 100%; height: auto; margin: 0 auto; background: #0b0c0e; border: 1px solid rgba(255,255,255,.06); }
+    .move figcaption { margin-top: 12px; color: #6f6f6f; font-size: 11.5px; line-height: 1.6; letter-spacing: .02em; text-align: center; }
+    .move figcaption .fig { color: #66635e; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; margin-right: 4px; }
+    .refs { margin: 30px 0 0; padding: 0; list-style: none; }
+    .refs li { position: relative; padding: 6px 0 6px 22px; color: #a0a0a0; font-size: 12.5px; line-height: 1.7; overflow-wrap: anywhere; }
+    .refs li::before { content: '\00a7'; position: absolute; left: 2px; color: #4a4a4a; }
+    .closing { margin: 72px 0 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.09); color: #8d8d8d; }
+    .closing em { color: #cfcfcf; font-style: normal; }
+    .colophon { margin: 26px 0 0; color: #666; font-size: 12px; line-height: 1.7; letter-spacing: .03em; }
+    .colophon-h { margin: 0 0 6px; color: #4f4f4f; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+    .colophon ul { list-style: none; margin: 0; padding: 0; }
+    .colophon li { margin: 2px 0; padding: 0; }
+    .colophon li::before { content: none; }
+    .colophon strong { color: #9a9a9a; font-weight: 400; }
+    .colophon a { color: #9a9a9a; }
+    .colophon .ico { width: 14px; height: 14px; margin-right: 7px; vertical-align: -2px; color: #9a9a9a; }
+    .colophon .ico.inl { margin: 0 4px 0 1px; }
+    .colophon code { color: #bdbdbd; font-size: 11px; word-break: break-all; user-select: all; -webkit-user-select: all; cursor: copy; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 56px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(255,255,255,.09); font-size: 12px; letter-spacing: .04em; }
+    @media (max-width: 600px) { body { font-size: 14px; } table { font-size: 12px; } td:first-child { white-space: normal; } }
+
+    /* opening memorial: Surat Al-Fatiha + dedication */
+    .fatiha { position: relative; margin: 0 0 22px; padding: clamp(34px, 6vw, 58px) clamp(18px, 5vw, 52px) clamp(30px, 5vw, 48px);
+      border: 1px solid rgba(236,232,223,.24); outline: 1px solid rgba(236,232,223,.08); outline-offset: 7px; text-align: center;
+      background: radial-gradient(ellipse at 50% -10%, rgba(236,232,223,.07), rgba(0,0,0,0) 65%); }
+    .fatiha::before, .fatiha::after { content: ''; position: absolute; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+      border: 1px solid rgba(236,232,223,.5); background: #000; transform: rotate(45deg); }
+    .fatiha::before { top: -6px; }
+    .fatiha::after { bottom: -6px; }
+    .fatiha p { margin: 0; }
+    .fatiha-name { font-family: 'Amiri', serif; font-size: 16px; color: #8f8a80; letter-spacing: .02em; margin-bottom: 20px !important; }
+    .fatiha-basmala { font-family: 'Amiri Quran', 'Amiri', serif; font-size: clamp(27px, 4.6vw, 38px); line-height: 2.2; color: #ece8df;
+      margin-bottom: 8px !important; }
+    .fatiha-ayat { font-family: 'Amiri Quran', 'Amiri', serif; font-size: clamp(21px, 3.3vw, 27px); line-height: 2.45; color: #dcd6c9; text-wrap: balance; }
+    .dedication { max-width: 60ch; margin: 18px auto 0; text-align: center; text-wrap: balance; color: #7d7d7d; font-size: 12.5px; line-height: 1.8; }
+    .dedication-ar { font-family: 'Amiri', serif; font-size: 20px; line-height: 1.9; color: #b8b2a6; margin-top: 30px; }
+    .dedication + .eyebrow, .dedication ~ .eyebrow { margin-top: 64px; }
+
+    /* click-to-zoom figures */
+    .move a { position: relative; display: block; cursor: zoom-in; }
+    .move a::after { content: 'zoom'; position: absolute; top: 8px; right: 8px; padding: 2px 7px; border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.65); color: #8a8a8a; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; opacity: 0; transition: opacity .2s ease; }
+    .move a:hover::after, .move a:focus-visible::after { opacity: 1; }
+    .zoom { position: fixed; inset: 0; z-index: 50; display: none; overflow: hidden; background: #000; touch-action: none; cursor: grab; }
+    .zoom.open { display: block; }
+    .zoom.drag { cursor: grabbing; }
+    .zoom img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
+    .zoom .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 51; display: flex; align-items: center; gap: 16px; padding: 14px clamp(16px, 4vw, 32px);
+      background: linear-gradient(#000 60%, rgba(0,0,0,0)); color: #8a8a8a; font-size: 11px; letter-spacing: .1em; }
+    .zoom .cap { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .zoom button { background: #000; border: 1px solid rgba(255,255,255,.18); color: #c9c9c9; font: inherit; font-size: 11px; letter-spacing: .12em;
+      text-transform: uppercase; padding: 5px 11px; cursor: pointer; }
+    .zoom button:hover, .zoom button:focus-visible { color: #fff; border-color: rgba(255,255,255,.45); outline: none; }
+    .zoom .ctl { display: flex; gap: 6px; flex-shrink: 0; }
+    .zoom .hint { position: fixed; left: 0; right: 0; bottom: 14px; z-index: 51; text-align: center; color: #555; font-size: 10px; letter-spacing: .16em;
+      text-transform: uppercase; pointer-events: none; padding: 0 16px; }
+  </style>
+</head>
+<body>
+  <a class="back" href="https://saladin.su/">&larr; saladin.su</a>
+  <article>
+<section class="fatiha" lang="ar" dir="rtl" aria-label="Surat Al-Fatiha">
+<p class="fatiha-name">سورة الفاتحة</p>
+<p class="fatiha-basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ۝١</p>
+<p class="fatiha-ayat">ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ ۝٢ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ۝٣ مَـٰلِكِ يَوْمِ ٱلدِّينِ ۝٤ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝٥ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ ۝٦ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ ۝٧</p>
+</section>
+<p class="dedication dedication-ar" lang="ar" dir="rtl">إلى أرواح ضحايا زلزال الحوز وفيضانات آسفي، وإلى كل من يفقده المغرب كل عام في الفيضانات وفي موجات البرد بالأطلس المتوسط. رحمهم الله.</p>
+<p class="dedication">For those taken by the Al Haouz earthquake of 8 September 2023 and the Safi floods of 14 December 2025, and for those Morocco loses every year to floods and to the cold waves of the Middle Atlas. May God have mercy on them. This file is about the system meant to warn them in time.</p>
+    <p class="eyebrow">Security Research · Case File · Cell Broadcast</p>
+    <h1>What Is MA-INDAR, and Can Its Alerts Be Faked?</h1>
+    <p class="sub">Morocco's new alert system, the handshakes behind it, and the one hop that runs on trust</p>
+    <p class="dek">Morocco's new national alert system rests on a long chain of trust: legal designation, agreements, certificates, signed messages, carrier allowlists. There are handshakes all the way up the chain. The last one, from the tower to your phone, is missing on purpose. This is a case file on why, written from both ends of the 82-octet pages that cross that gap.</p>
+    <div class="meta">
+      <span>Salah-Eddine Elouali</span>
+      <span>November 28, 2026</span>
+      <span>~22 min read</span>
+    </div>
+    <p class="reading-note">Reading in Chrome: 200% zoom recommended. Enjoy.</p>
+
+<div class="tldr">
+<h2>The short version</h2>
+<ul>
+<li>MA-INDAR is Morocco's new national public alert system, developed by the Ministry of the Interior's Directorate for Natural Risk Management (DGRN). Field tests ran on November 24 and 26, 2026. The nationwide launch is scheduled for December 2026</li>
+<li>Can its alerts be faked? Over the air, in principle: the phone cannot tell a real tower from a false one, and published research has shown it on LTE. In practice that takes an illegal transmitter, the published tests reached tens of metres, and detection exists, though it is not reliable. Upstream, faking one means breaking into the system or being inside it, which is how Hawaii's false alert happened in 2018. This file covers the cell-broadcast half; the SMS half for basic phones is not examined</li>
+<li>What your phone received was not an SMS. It was a cell broadcast, sent once to every phone in the cell: a channel number, a serial number and pages of 82 octets of text (3GPP TS 23.041 §9.3.19). No phone number, no app, no registration. It rides each cell's own carrier: a dedicated broadcast channel on 2G, system information on 4G and 5G</li>
+<li>The authorization chain above the tower is long and cryptographic. The chain stops at the tower; the last hop to the phone carries no signature</li>
+<li>The standard still defines a field for a signature. Since 2012 it has told the network to leave it empty and the phone to ignore it (TS 23.041 §9.3.25, §9.4.1.3.6)</li>
+<li>That is a trade, not an oversight. An alert has to reach phones with no SIM and no registration. 3GPP studied signing it and recommended nothing (TR 33.969 §10)</li>
+<li>I built a lab twin to watch the phone's side of the contract. It checks the channel and whether it has seen the message before. It never checks who wrote it. Both of its checks held against me</li>
+<li>Google added a Morocco profile to Android's alert receiver in March 2026: "MAROC ALERT", four colour levels, every one set to sound through silent mode and Do Not Disturb. It sits on the Android 17 branch. Whether phones in Morocco run it yet is the open question</li>
+<li>Nothing in this file touched a real network. The tower is a laptop; the air is a loopback socket</li>
+</ul>
+</div>
+<div class="flow">Case status
+  Live system touched   never
+  Lab                   one emulator, one Mac, zero transmitters
+  Phone checks          2 of 2 held
+  Last-hop signature    none, by design
+  Morocco profile       committed to the Android 17 branch, March 2026
+  Profile on phones     unknown</div>
+<blockquote>
+<p>Nothing in this file touched any real system. The tower is my laptop, the carrier is fictional, the alert never left an emulator. The real system's name appears here only as context. This is independent analysis, not an audit, and I have no knowledge of its deployment.</p>
+</blockquote>
+<h2><span class="no">01</span>Not a text message</h2>
+<p>On November 24, Morocco field-tested MA-INDAR in the communes of Sidi Aayad (Midelt) and Azemmour (El Jadida). On November 26 it moved to the provinces of Taourirt, Khénifra, El Hajeb and Ifrane. The tests were announced on November 23 and came with national and local information campaigns. <a href="https://lematin.ma/nation/lancement-des-tests-du-systeme-dalerte-publique-par-telephone-ma-indar/377435" target="_blank" rel="noopener">The messages said what they were</a>: « Test, Test, Test. Il s'agit d'un message de test technique... aucune action n'est requise. » A technical test, no action required. The question that followed was predictable anyway: what was that, and could somebody else send one?</p>
+<p>The first answer is a correction. Almost everyone describes what they got as a text message. It was not. A text message is addressed: one sender, one number, one delivery receipt, routed through the same machinery that bills you. What arrived during the trials was addressed to nobody. The network sent it once, into the air of each cell in the trial zone, and every phone listening there picked it up at the same time.</p>
+<p>It is not a message to you. It is a message to the room you are standing in.</p>
+<p>That difference decides everything else in this file: who can send one, what your phone checks, what the network learns about you, and where the security actually lives.</p>
+<h2><span class="no">02</span>What MA-INDAR is</h2>
+<p>The public facts, as reported by <a href="https://en.le360.ma/society/ma-indar-what-to-know-about-moroccos-new-nationwide-phone-alert-system_5HLNN7PRXZDCZPV5XBLQADNBXM/" target="_blank" rel="noopener">Le360</a>, <a href="https://en.hespress.com/149701-moroccos-ministry-of-interior-announces-ma-indar-national-mobile-alert-system.html" target="_blank" rel="noopener">Hespress</a>, <a href="https://h24info.ma/maroc/maroc-ma-indar-nouveau-systeme-dalerte/" target="_blank" rel="noopener">H24info</a>, <a href="https://www.lebrief.ma/ma-indar-le-maroc-teste-son-systeme-dalerte-publique-100174208/" target="_blank" rel="noopener">Le Brief</a>, <a href="https://lematin.ma/nation/lancement-des-tests-du-systeme-dalerte-publique-par-telephone-ma-indar/377435" target="_blank" rel="noopener">Le Matin</a> and <a href="https://www.mapexpress.ma/actualite/societe-et-regions/indar-nouveau-dispositif-renforcer-gestion-proactive-risques-catastrophes-naturelles-responsable/" target="_blank" rel="noopener">MAP</a>:</p>
+<ul>
+<li>A new national public mobile alert system, developed by the Ministry of the Interior's Directorate for Natural Risk Management (Direction de la gestion des risques naturels, DGRN)</li>
+<li>Two delivery technologies. <strong>Cell broadcast</strong> for smartphones: an alarm and vibration, plus the message on screen. <strong>Location-based SMS</strong> for basic phones, which smartphones can receive too</li>
+<li>On the sound, the sources disagree in an instructive way. Explainers say the alarm sounds "even when the device is set to silent mode" (<a href="https://en.le360.ma/society/ma-indar-what-to-know-about-moroccos-new-nationwide-phone-alert-system_5HLNN7PRXZDCZPV5XBLQADNBXM/" target="_blank" rel="noopener">Le360</a>). The <a href="https://h24info.ma/maroc/maroc-ma-indar-nouveau-systeme-dalerte/" target="_blank" rel="noopener">ministry's own announcement</a> promises « un signal sonore spécifique sur les téléphones compatibles »: a specific sound on compatible phones. Section 08 is about the word "compatible"</li>
+<li>Three alert levels, which Le360 renders as extreme, moderate and probable danger. Messages carry the nature of the danger, its severity, its expected duration and instructions</li>
+<li>No app, no registration, no subscription, no charge. The DGRN's director <a href="https://www.mapexpress.ma/actualite/societe-et-regions/indar-nouveau-dispositif-renforcer-gestion-proactive-risques-catastrophes-naturelles-responsable/" target="_blank" rel="noopener">told MAP</a> that users need nothing installed, only an up-to-date operating system</li>
+<li>Field tests on November 24 and 26, 2026. Nationwide launch scheduled for December 2026, "once the test campaigns have been completed"</li>
+</ul>
+<p>What is not public, and what this file will not guess at: which vendor supplies the national broadcast centre, how authorization works inside the Ministry, and what the operators' contracts say. Where this file needs those layers, it uses the one country that documents them in public, the United States, and it says so each time.</p>
+<h2><span class="no">03</span>What your phone actually receives</h2>
+<p>A cell-broadcast message is built from pages of 82 octets, padded if the text is shorter (<a href="https://www.3gpp.org/DynaReport/23041.htm" target="_blank" rel="noopener">TS 23.041</a> §9.3.19). How the pages are wrapped for the air depends on the radio generation; the end of this section shows each one. On 2G, every page travels as a fixed block. §9.4.1.1: "Each page of a CBS Message sent to the MS by the BTS is a fixed block of 88 octets." Six octets of header, then the 82 of content. That is the format my lab sends. Here it is, field by field:</p>
+<figure class="move">
+<a href="schematics-03-datagram-sms-cb.png"><img src="schematics-03-datagram-sms-cb.png" alt="One SMS-CB page, 88 octets" loading="lazy"></a>
+<figcaption><span class="fig">Fig. 1</span> One cell-broadcast page as the lab builds it: serial, channel, coding, page, then 82 octets of content. TS 23.041 §9.4.1.2.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Size</th>
+<th>Value in the lab</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serial number</td>
+<td>16 bits</td>
+<td><code>40 00</code></td>
+<td>Geographic scope (2 bits), message code (10), update number (4). The phone de-duplicates on it</td>
+</tr>
+<tr>
+<td>Message identifier</td>
+<td>16 bits</td>
+<td><code>11 18</code> = 4376</td>
+<td>The channel. 4370 (<code>0x1112</code>) is presidential (§9.4.1.2.2); 4376 is a severe-threat channel</td>
+</tr>
+<tr>
+<td>Data coding scheme</td>
+<td>8 bits</td>
+<td><code>48</code></td>
+<td>UCS-2, so Arabic and French fit in the same page</td>
+</tr>
+<tr>
+<td>Page parameter</td>
+<td>8 bits</td>
+<td><code>11</code></td>
+<td>Page 1 of 1</td>
+</tr>
+<tr>
+<td>Content</td>
+<td>82 octets</td>
+<td><code>TEST تجريبي: إنذار المغرب / Alerte Maroc</code></td>
+<td>The text, padded</td>
+</tr>
+</tbody>
+</table>
+<p>Read the table again and look for the sender. There is no field for who sent it, and no field for a signature. The page identifies a channel and a revision number. The rest is text. 4G and 5G change the wrapper, not the contents: the same fields, the same pages, still no sender.</p>
+<p>Three properties follow, all of them written into the requirements:</p>
+<ul>
+<li><strong>No registration needed.</strong> <a href="https://www.3gpp.org/DynaReport/22268.htm" target="_blank" rel="noopener">TS 22.268</a> §4.2: phones "in idle mode shall be capable of receiving broadcasted Warning Notifications." §4.6.4 goes further: subject to national regulation, a phone "in limited service state shall be able to receive and display Warning Notifications." Limited service is the state of a phone with no SIM, or with a SIM the network rejected.</li>
+<li><strong>No opting out of the top level.</strong> TS 22.268 §6.2: "When a Presidential Warning Notification is received, it shall always be presented to the user." Android encodes it in its <a href="https://android.googlesource.com/platform/packages/apps/CellBroadcastReceiver/+/refs/heads/main/res/values/config.xml" target="_blank" rel="noopener">default configuration</a> as <code>0x1112:rat=gsm, emergency=true, always_on=true</code>.</li>
+<li><strong>The sound is a handset setting.</strong> Whether the alarm sounds through silent mode or Do Not Disturb is decided by the phone's per-country configuration, not by the page. Section 08 shows why that matters in Morocco.</li>
+</ul>
+<p>The basic phones get the other half of MA-INDAR, location-based SMS. That half really is a text message: addressed, routed and delivered to numbers the operator sees in the area. Keep the two halves apart. Section 06 depends on it.</p>
+<h3>Which channel carries it</h3>
+<p>"Channel" means two different things in this story, and most coverage mixes them up.</p>
+<p>The first is the number inside the message: the message identifier in the table above. 4370 is the presidential level, and Morocco's levels are listed in section 08. It is a label. The phone uses it to decide whether to show the alert and how loud. It says nothing about how the message travelled.</p>
+<p>The second is the radio path. There is no special alert frequency. Each cell sends the warning on its own carrier, in whatever band it already uses. What changes from one generation to the next is the vehicle:</p>
+<table>
+<thead>
+<tr>
+<th>Generation</th>
+<th>What carries the alert</th>
+<th>How the phone learns one is there</th>
+<th>Spec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2G (GSM)</td>
+<td>The Cell Broadcast Channel (CBCH), "downlink only", on the same physical channel as the SDCCH. Each 88-octet page goes out as four 22-octet blocks, each behind a 1-octet header</td>
+<td>The cell announces the CBCH in its broadcast control data</td>
+<td><a href="https://www.3gpp.org/DynaReport/45002.htm" target="_blank" rel="noopener">TS 45.002</a> §3.3.5, §6.5.4; <a href="https://www.3gpp.org/DynaReport/44012.htm" target="_blank" rel="noopener">TS 44.012</a> §3.1</td>
+</tr>
+<tr>
+<td>4G (LTE)</td>
+<td>System information: SIB12 for CMAS identifiers like Morocco's, SIB10 and SIB11 for earthquake and tsunami warnings (ETWS). The message may be cut into segments</td>
+<td>A <code>cmas-Indication</code> in the paging message</td>
+<td><a href="https://www.3gpp.org/DynaReport/36331.htm" target="_blank" rel="noopener">TS 36.331</a> §5.2.1.5, §6.3.1</td>
+</tr>
+<tr>
+<td>5G (NR)</td>
+<td>System information: SIB8 for CMAS, SIB6 and SIB7 for ETWS</td>
+<td>An <code>etwsAndCmasIndication</code> bit in the paging Short Message</td>
+<td><a href="https://www.3gpp.org/DynaReport/38331.htm" target="_blank" rel="noopener">TS 38.331</a> §5.2.2.2.2, §6.5</td>
+</tr>
+</tbody>
+</table>
+<p>On 4G and 5G the 88-octet block does not exist. The identifier, the serial number and the coding travel as separate fields, followed by a page count and the same 82-octet pages, each with a length octet (TS 23.041 §9.4.3 and §9.4.2.2.5; 5G reuses the 4G format, §9.4.4). The modem puts the segments back together and hands Android one of two formats: the 88-octet GSM page, or the UMTS-style message of §9.4.2. Android's parser accepts both (<a href="https://android.googlesource.com/platform/packages/modules/CellBroadcastService/+/refs/heads/main/src/com/android/cellbroadcastservice/SmsCbHeader.java" target="_blank" rel="noopener"><code>SmsCbHeader.java</code></a>, in the CellBroadcastService module). Which one a given phone's modem uses, I cannot see from here. My lab hands over the GSM page.</p>
+<p>Which generation and which bands MA-INDAR uses is not in any public source I found.</p>
+<p>Three generations, three vehicles, and not one field for the sender.</p>
+<h2><span class="no">04</span>How a state earns the right to broadcast</h2>
+<p>Nobody can walk up to a broadcast centre and type. The chain that ends at the tower is long, and almost every link in it is a handshake. Morocco's internal version is not public, so here is the one documented in full: the United States, via FEMA's IPAWS.</p>
+<ol>
+<li>A jurisdiction with designated authority to warn the public applies. Its state IPAWS representative reviews and signs the application</li>
+<li>It signs a memorandum of agreement with FEMA, valid for three years</li>
+<li>FEMA returns it with a Collaborative Operating Group (COG) ID. Separate certificates keep production apart from demo and staging</li>
+<li>FEMA issues X.509 certificates, typically valid for three years. <a href="https://content.govdelivery.com/attachments/USDHSFEMA/2024/09/11/file_attachments/2994434/IPAWS-OPEN-v4-02-06_InterfaceDesignGuide_Draft.pdf" target="_blank" rel="noopener">IPAWS-OPEN Interface Design Guidance</a> §4.1: "All IPAWS-OPEN operations require the use of a valid, unexpired digital certificate."</li>
+<li>Originators take FEMA course <a href="https://training.fema.gov/is/courseoverview.aspx?code=IS-247.c" target="_blank" rel="noopener">IS-247</a> (required); administrators may also take IS-251. Every alerting authority must send a monthly proficiency demonstration to FEMA's test environment, and missing three months risks losing the connection</li>
+<li>The alerting software composes a CAP v1.2 message and signs it. CAP itself makes the signature optional: the alert "MAY have an Enveloped Signature, as described by XMLSignature and Syntax Processing [XMLSIG]. Other XML signature mechanisms MUST NOT be used." (<a href="https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.pdf" target="_blank" rel="noopener">OASIS CAP v1.2</a> §3.3.4.1). IPAWS makes it mandatory: alerts "are required to have the CAP message digitally signed and the digital signature verified by IPAWS-OPEN" (Interface Design Guidance §8.2). An invalid signature is rejected with error 208, <code>Alert-signature-is-not-valid</code></li>
+<li>The aggregator checks the sender's certificate signature on every request and verifies the alert's own signature. It checks that this sender may use this event code and this area on each channel; a wireless alert outside its area fails with error 619, <code>signer-not-authorized-for-geocode-CMAS</code>. Then it fans the alert out</li>
+<li>Carrier gateways take alerts only from the federal gateway that IPAWS runs, and must authenticate it (<a href="https://www.law.cornell.edu/cfr/text/47/10.320" target="_blank" rel="noopener">47 CFR §10.320</a>). Inside each operator, the broadcast centre reaches the core and the radio network over the operator's own secured interfaces (<a href="https://www.3gpp.org/DynaReport/29168.htm" target="_blank" rel="noopener">TS 29.168</a> for the broadcast centre to core link)</li>
+<li>The phone receives it and applies its channel configuration for the country it is in</li>
+</ol>
+<p>One correction belongs here, because it is the most common wrong guess: <strong>Google authorizes nothing.</strong> There is no step in any country where anyone asks Google, or Apple, for permission to send an alert. The state authorizes itself, through its own law, its own aggregator and its own operators. Google's role is the handset: which channels the phone listens to, and how it behaves when an alert arrives.</p>
+<p>Google writes the phone's manners. It has no say in who gets to speak.</p>
+<p>The Moroccan mapping is my inference, and I mark it as such: DGRN plays the originator and aggregator roles, and the three operators are the broadcasters. Everything inside that sentence is unknown.</p>
+<h2><span class="no">05</span>Where the handshake ends</h2>
+<figure class="move">
+<a href="tower-sheet1-elevation.png"><img src="tower-sheet1-elevation.png" alt="A typical lattice cell site, schematic" loading="lazy"></a>
+<figcaption><span class="fig">Fig. 2</span> A typical lattice cell site. Schematic, not to scale, nominal dimensions. Not a survey of any real site.</figcaption>
+</figure>
+<p>Follow the chain down and every hop has a lock on it, until the last one.</p>
+<figure class="move">
+<a href="schematics-06-handshake-map.png"><img src="schematics-06-handshake-map.png" alt="Where the handshake ends" loading="lazy"></a>
+<figcaption><span class="fig">Fig. 3</span> Every hop above the base station is authenticated. The broadcast itself is not. Upper hops follow the documented US chain; Morocco's internals are not public.</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Hop</th>
+<th>Authenticated?</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Originator to broadcast centre</td>
+<td>Yes</td>
+<td>Credentials, allowlists, approval workflow</td>
+</tr>
+<tr>
+<td>Broadcast centre to core to base station</td>
+<td>Yes</td>
+<td>The operator's secured interfaces</td>
+</tr>
+<tr>
+<td>Phone to network, at attach</td>
+<td>Yes</td>
+<td>AKA, mutual authentication of SIM and network</td>
+</tr>
+<tr>
+<td>Tower to phone, the broadcast itself</td>
+<td><strong>No</strong></td>
+<td>Broadcast on the cell's own carrier (CBCH in GSM, SIB12 in LTE, SIB8 in 5G NR; see section 03); nothing for the phone to verify</td>
+</tr>
+</tbody>
+</table>
+<p>The fourth row is not an oversight. The standard tried the other answer, then wrote it out. TS 23.041 still defines a 50-octet "Warning Security Information" field: a 7-octet timestamp and a 43-octet digital signature (§9.3.25). It was added in Release 8 for the earthquake and tsunami warning system, ETWS. In 2012, 3GPP agreed to "remove the over the air security requirements for ETWS/PWS from all existing releases" (CR 0092). The change requests that followed give the reason: "the insufficient security level provided by the Rel-8 ETWS with security". Today every delivery procedure, GSM through 5G, tells the network to leave the field empty. The GSM one, §9.1.3.2, does it in two flat sentences:</p>
+<blockquote>
+<p>The CBC shall not include the "digital signature" or "timestamp" information.</p>
+<p>The MS shall ignore the values of "digital signature" and "timestamp" if received in the "Warning Security Information" parameter.</p>
+</blockquote>
+<p>The field's own definition, §9.4.1.3.6, ends with five words: "The UE shall ignore this parameter."</p>
+<p>3GPP then studied the question properly, in <a href="https://www.etsi.org/deliver/etsi_tr/133900_133999/133969/17.01.00_60/tr_133969v170100p.pdf" target="_blank" rel="noopener">TR 33.969</a>, <em>Study on security aspects of Public Warning System</em>. It works through several candidate designs and names the hard parts: distributing root keys, fitting a signature into a short message, choosing a cryptosystem, and roaming. Its threat analysis states the baseline flatly: "current deployments of PWS (e.g.: CMAS, EU-ALERT and ETWS) do not have any integrity protection" (§6.2.5.2). Its conclusion recommends nothing (§10): "Due to the lack of input from regulators on PWS security in general and on this technical report in particular, there are no specific 3GPP normative recommendations for PWS security."</p>
+<p>The deeper problem sits in the third row of the table. Most of the designs deliver the key through the SIM or network signalling, which a phone with no SIM never receives. Keys installed at the factory avoid that. But the requirements still oblige a phone in limited service to display warnings (TS 22.268 §4.6.4). So a phone that verifies signatures must still accept unsigned alerts in some states. The study names the obvious workaround itself: make the phone believe it is in one of those states (§6.1.2).</p>
+<p>So the trust starts where the radio reaches. The published literature names the class of attack that follows: a false base station that broadcasts its own warning. Lee et al. demonstrated it against LTE in 2019 (<a href="https://par.nsf.gov/servlets/purl/10150578" target="_blank" rel="noopener">"This is Your President Speaking"</a>, MobiSys 2019, best paper). This file names the class and goes no further. What matters here is the attack's shape:</p>
+<ul>
+<li>It needs a transmitter on licensed spectrum, which is illegal. The paper says so itself.</li>
+<li>It only reaches phones within radio range. Lee et al. measured tens of metres outdoors for a 0.1 W unit, and needed several units to cover a stadium.</li>
+<li>It can be detected, though not reliably. Operators and researchers have fielded detectors (<a href="https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/fbs-radar-uncovering-fake-base-stations-scale-wild/" target="_blank" rel="noopener">FBS-Radar</a>, NDSS 2017), but 3GPP's own study of network-side detection (<a href="https://www.3gpp.org/DynaReport/33809.htm" target="_blank" rel="noopener">TR 33.809</a>) left that question unconcluded.</li>
+</ul>
+<p>The other two classes are harder still. Compromising the broadcast centre or the core means breaking into an operator. And an insider is already inside every handshake. Perhaps the best-known false alert of the smartphone era, Hawaii's ballistic missile warning on January 13, 2018, came through the front door. It was sent over the real system by the only agency in the state certified to originate alerts, and <a href="https://docs.fcc.gov/public/attachments/DOC-350119A1.pdf" target="_blank" rel="noopener">the correction took 38 minutes</a>.</p>
+<p>That is why a national rollout spends its security budget upstream: on who may originate, how they are trained, how messages are approved, signed and checked, and how operators lock down their broadcast centres. The air interface was settled long ago, in favour of reach.</p>
+<p>The phone enforces which megaphone, never what is said through it.</p>
+<h2><span class="no">06</span>The privacy question</h2>
+<p>The question I hear most is not about spoofing. It is: does this let the state track me?</p>
+<p>For cell broadcast, the answer is in the name. The page goes into the air of a cell and every phone there hears it. The phone sends nothing back to receive it. There is no delivery receipt, no list of recipients, no record of who read what. The network knows which towers it asked to broadcast. It cannot know whose phone was listening.</p>
+<p>A broadcast cannot track you. It does not know you are there.</p>
+<p>Location-based SMS is the other half, and it works the other way round. To text the phones in an area, the operator has to know which numbers are in that area. Operators already hold that information, because it is how calls reach you, but the alert puts it to a new use. How long it is kept, and who sees it, is policy, and Morocco's is not public. Most coverage treats MA-INDAR as one thing. On privacy it is two: the half that reaches smartphones collects nothing about you, and the half that reaches basic phones depends on the operator knowing where you are.</p>
+<h2><span class="no">07</span>The lab twin</h2>
+<p>I wanted to see what the phone does after the tower speaks, so I built a lab twin on Google's own test machinery.</p>
+<p>Android's compatibility test suite (CTS) ships a mock modem: a software radio that Google uses to test the telephony stack without hardware. I ported it out of the test suite into a standalone app and bound it to an emulator as its radio, through the framework's own test hook. All eight radio interface modules are live, the same set a real modem implements. A small Swift app on the Mac plays the base station: it builds the 88-octet page and sends it over a local socket, forwarded into the emulator. When the page arrives, the mock raises <code>newBroadcastSms</code>, the exact binder call a real baseband raises when a page comes off the air.</p>
+<figure class="move">
+<a href="schematics-05-ours-vs-real-tower.png"><img src="schematics-05-ours-vs-real-tower.png" alt="Real network versus the lab twin" loading="lazy"></a>
+<figcaption><span class="fig">Fig. 4</span> The lab replaces the whole over-the-air half. Below the radio interface it is the same Android, untouched.</figcaption>
+</figure>
+<p>Everything below that call is stock Android. The only thing I faked is the sky.</p>
+<p>To make it Moroccan, the mock carries a parody network profile: <strong>Maroc Teleflop</strong>, mobile country code 604, a made-up network code. The phone registers to it like any other network, and the framework programs its alert channels for country code 604. My emulator's alert module predates Google's Morocco profile (section 08), so what it programs is the platform default plan.</p>
+<figure class="move">
+<a href="schematics-02-sequence.png"><img src="schematics-02-sequence.png" alt="One broadcast, step by step" loading="lazy"></a>
+<figcaption><span class="fig">Fig. 5</span> One broadcast through the lab. The radio layer hands off, the cell broadcast service decodes and de-duplicates, the receiver filters by channel and raises the alert.</figcaption>
+</figure>
+<p>The receipts are three log excerpts from the live run. They show the phone defending itself as designed.</p>
+<p><strong>Receipt 1: the chain, across three processes</strong> (01:09:25)</p>
+<pre><code>pid 5979  [mock modem]
+          MRMSG-0 : newBroadcastSms
+pid 1036  com.android.phone
+          GsmCellBroadcastHandler: Not a duplicate message.
+          SmsCbMessage{... location=[604990,8514,421], serviceCategory=4376,
+          body=TEST تجريبي: إنذار المغرب / Alerte Maroc, priority=3,
+          SmsCbCmasInfo{messageClass=2, severity=1, urgency=0, certainty=1}...}
+          Dispatching emergency SMS CB
+pid 5421  com.google.android.cellbroadcastreceiver
+          CBChannelManager: isEmergencyMessage: true, message id = 4376
+          Displayed ... CellBroadcastAlertDialog
+</code></pre>
+<p>Three processes, three owners: the radio, the telephony service, the alert app. Note the <code>location</code> field. The parser stamped the message with the network code, area code and cell ID of the parody network, taken from the phone's registration state. The alert does not arrive in a vacuum. It arrives on a phone that has a SIM and is registered to a network that exists, as far as the phone can tell.</p>
+<figure class="move">
+<a href="mockmodem-morocco-alert.png"><img src="mockmodem-morocco-alert.png" alt="The alert over the parody carrier" loading="lazy"></a>
+<figcaption><span class="fig">Fig. 6</span> The stock alert dialog, raised over Settings showing the parody carrier Maroc Teleflop.</figcaption>
+</figure>
+<p><strong>Receipt 2: the de-duplication check.</strong> I sent the same page again, same serial number. <code>GsmCellBroadcastHandler: Duplicate message detected.</code> No dialog. The phone refused to repeat itself, exactly as TS 23.041 §8.2 asks.</p>
+<p><strong>Receipt 3: the channel check.</strong> I sent a page on channel 4380, the monthly test channel, which the default plan disables. The radio delivered it, the service parsed it, and the alert app received it: <code>onReceive</code> appears in the log, and then nothing. The receiver's channel filter dropped it silently. The drop happened in the app's channel configuration, not in the radio.</p>
+<p>What the lab can and cannot say: it proves the phone's side of the contract, using the phone's real code. It cannot reach anything. It runs only on a debug build of Android with a developer switch that production phones do not expose, it is bound to one emulator, and its "air" is a socket on 127.0.0.1. It tells you nothing about the national network, and it was never pointed at one.</p>
+<h3>Rebuild it</h3>
+<p>The lab is public as Loopback Tower: <a href="https://github.com/saladin0x1/loopback-tower" target="_blank" rel="noopener">github.com/saladin0x1/loopback-tower</a>.</p>
+<p>There is no one-click script. The guide shows every command and why it exists, and the code refuses the dangerous parts on its own:</p>
+<ul>
+<li>it only arms an emulator running a debuggable build;</li>
+<li>its socket binds to <code>127.0.0.1</code>;</li>
+<li>both towers refuse any message that does not start with <code>TEST</code>.</li>
+</ul>
+<p>A note on that last guard: it is not security. Anyone who reads the code can take it out, with or without an AI to help. It is there so the lab is not a one-click generator of fake alert screenshots: every alert it raises says <code>TEST</code> on its face. It is one small obstacle, not a wall.</p>
+<p>I followed the guide on a factory-fresh emulator. A yellow-level page, channel 4375, produced the same chain as receipt 1 and the same two refusals: the repeat was rejected as a duplicate, and the green and test levels were dropped by the channel filter.</p>
+<h2><span class="no">08</span>The homework was done in March</h2>
+<p>Android lets each country carry its own cell-broadcast configuration: which channels are on, which can be switched off, how the alert sounds. These live in resource overlays named by mobile country code. The United States has one. So do France, Germany, Japan, South Korea and Brazil, among roughly 80 country codes.</p>
+<p>The research behind this file first concluded that Morocco had none. It had checked the public <code>main</code> branch of Google's alert receiver, which has no <code>values-mcc604</code>. That was the wrong branch. Public <code>main</code> has not moved since March 10, 2025, and the release branches kept going without it. On <code>android17-release</code>, the overlay is there: <a href="https://android.googlesource.com/platform/packages/apps/CellBroadcastReceiver/+/c303219d84c1c6b1133316c590e17a60699bba1a" target="_blank" rel="noopener">commit <code>c303219d</code></a>, "Support Morocco CellBroadcast requirement", written March 18, 2026 and merged March 24. It adds <a href="https://android.googlesource.com/platform/packages/apps/CellBroadcastReceiver/+/refs/heads/android17-release/res/values-mcc604/config.xml" target="_blank" rel="noopener"><code>res/values-mcc604</code></a> in English, French and Arabic, under the name MAROC ALERT.</p>
+<p>Here is the plan my emulator ran, next to the plan the Morocco profile sets:</p>
+<table>
+<thead>
+<tr>
+<th>Channels</th>
+<th>Platform default (my emulator)</th>
+<th>Morocco profile (Android 17 branch)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4370, 4383</td>
+<td>Presidential: enabled, cannot be turned off</td>
+<td><strong>Red</strong>, "Very severe alert": always on</td>
+</tr>
+<tr>
+<td>4371</td>
+<td>Extreme: enabled</td>
+<td><strong>Orange</strong>, "Severe alert" (with 4384)</td>
+</tr>
+<tr>
+<td>4375</td>
+<td>Severe: enabled</td>
+<td><strong>Yellow</strong>, "Very important alert" (with 4388)</td>
+</tr>
+<tr>
+<td>4376</td>
+<td>Severe: enabled. The lab's channel</td>
+<td>Not defined</td>
+</tr>
+<tr>
+<td>4396, 4397</td>
+<td>Enabled</td>
+<td><strong>Green</strong>, "Important alert"</td>
+</tr>
+<tr>
+<td>4379</td>
+<td>Not in my capture</td>
+<td>"Alert" (with 4392)</td>
+</tr>
+<tr>
+<td>4380</td>
+<td>Monthly test: <strong>disabled</strong> (receipt 3)</td>
+<td>"Test alert" (with 4393)</td>
+</tr>
+<tr>
+<td>4352 to 4356</td>
+<td>ETWS: enabled</td>
+<td>Not used</td>
+</tr>
+</tbody>
+</table>
+<p>Every Moroccan channel carries <code>override_dnd=true</code>, a 31.5-second alert and its own vibration pattern. The receiver's audio code is plain about what that flag does (<a href="https://android.googlesource.com/platform/packages/apps/CellBroadcastReceiver/+/refs/heads/android17-release/src/com/android/cellbroadcastreceiver/CellBroadcastAlertAudio.java" target="_blank" rel="noopener"><code>CellBroadcastAlertAudio.java</code></a>):</p>
+<ul>
+<li>On a phone set to silent, sound plays only if the channel overrides Do Not Disturb. Without the flag, the alert also loses its vibration.</li>
+<li>When the flag is set, the alert plays at full alarm volume and bypasses the mute.</li>
+<li>The older platform default on public <code>main</code> gives no channel the flag. A late-2025 default adds it for the presidential level only.</li>
+</ul>
+<p>Under the Morocco profile, every level from red to green, plus the test channel, cuts through silent mode.</p>
+<p>Two details are worth a line each:</p>
+<ul>
+<li><strong>Four levels, not three.</strong> The profile defines four colour levels, red to green, while public descriptions of MA-INDAR mention three severity levels. The source does not say how they map.</li>
+<li><strong>The lab's channel is missing.</strong> Channel 4376, the severe channel the receipts above were recorded on, is not in the profile. On a phone running it, that page would land on an undefined channel and be rejected. The lab twin spoke the default dialect. Its tower now sends on the five Moroccan levels instead.</li>
+</ul>
+<p>The commit message says "requirement". Somebody asked for this. The bug it cites (493720590) is not public, so who asked is not on the record. No partnership between Google and MA-INDAR has been announced.</p>
+<p>The homework was done. Whether it was handed in is another question.</p>
+<p>Which phones run the profile is the part the source cannot answer. It ships in the cell-broadcast module, which Google can update outside a full Android upgrade, and manufacturers can override it with overlays of their own. The DGRN's advice, keep the operating system up to date, is on Android exactly how the profile would arrive. The December launch will answer it on every screen. Under the profile, the alert's title starts with "MAROC ALERT" and names its colour level. A phone that shows a generic title is still running the default plan. My emulator shows the generic one: the yellow page arrives as "Emergency alert: Severe".</p>
+<h2><span class="no">09</span>What I keep</h2>
+<p>Lesson one: the trust in an emergency alert is decided before it reaches the air. Every serious control lives upstream, with the people allowed to originate and the machines that check their signatures. The phone checks only two things: the channel, and whether it has seen this message before.</p>
+<p>Lesson two: unsigned by design is a trade, not a bug. The standard chose reach over authentication, wrote the choice into two sentences, and has kept them. You can disagree with the trade. You cannot call it an accident.</p>
+<p>Lesson three, learned while writing this file: check the branch, not the trunk. The first draft said Morocco had no Android profile, because the trunk said so. The trunk had stopped moving a year earlier. The release branch had the answer, dated and merged.</p>
+<p>Lesson four: the two ends meet in the middle. The state built the network side down toward the phone; I built the phone side up toward the network. We meet at the same <code>newBroadcastSms</code> call, carrying the same channel, serial number and 82-octet pages. Nothing I did reached their side, and nothing on their side needs mine. The page that crosses between them was built to be believed.</p>
+<h2>References</h2>
+<ul class="refs">
+<li><a href="https://www.3gpp.org/DynaReport/23041.htm" target="_blank" rel="noopener">3GPP TS 23.041</a> V20.0.0, <em>Technical realization of Cell Broadcast Service (CBS)</em>. §8.2 (duplication detection), §9.1.3.2 to §9.1.3.5 (warning delivery, GSM to NG-RAN: digital signature not included), §9.3.25 (Warning Security Information: 7-octet timestamp, 43-octet signature), §9.3.19 (82-octet page content), §9.4.1.1 (88-octet page), §9.4.1.2.2 (message identifiers; 4370 presidential), §9.4.1.3.6 ("The UE shall ignore this parameter"), §9.4.2.2.5 (CB Data: page count, 82-octet pages, lengths), §9.4.3 (E-UTRAN format; may be segmented), §9.4.4 (NG-RAN uses the E-UTRAN format). CR 0092 (Rel-11, 2012) and CRs 0108 to 0111 (CT#58) removed over-the-air security.</li>
+<li><a href="https://www.3gpp.org/DynaReport/36331.htm" target="_blank" rel="noopener">3GPP TS 36.331</a> V19.4.0, <em>E-UTRA Radio Resource Control (RRC)</em>. §5.2.1.5 (indication of CMAS notification: paging, then SIB12), §6.3.1 (SIB10 and SIB11 carry ETWS, SIB12 carries CMAS).</li>
+<li><a href="https://www.3gpp.org/DynaReport/38331.htm" target="_blank" rel="noopener">3GPP TS 38.331</a> V19.4.0, <em>NR Radio Resource Control (RRC)</em>. §5.2.2.2.2 (PWS notification via Short Message), §6.3.1 (SIB6 and SIB7 carry ETWS, SIB8 carries CMAS), §6.5 (Short Message bit <code>etwsAndCmasIndication</code>).</li>
+<li><a href="https://www.3gpp.org/DynaReport/44012.htm" target="_blank" rel="noopener">3GPP TS 44.012</a> V19.0.0, <em>Short Message Service Cell Broadcast (SMSCB) support on the mobile radio interface</em>. §3.1 (88 octets in four 22-octet blocks, each with a 1-octet block type).</li>
+<li><a href="https://www.3gpp.org/DynaReport/45002.htm" target="_blank" rel="noopener">3GPP TS 45.002</a> V19.0.0, <em>Multiplexing and multiple access on the radio path</em>. §3.3.5 (the CBCH: downlink only, same physical channel as the SDCCH), §6.5.4 (SMSCB use indicated in the BCCH data).</li>
+<li>AOSP CellBroadcastService, <a href="https://android.googlesource.com/platform/packages/modules/CellBroadcastService/+/refs/heads/main/src/com/android/cellbroadcastservice/SmsCbHeader.java" target="_blank" rel="noopener"><code>SmsCbHeader.java</code></a>: parses both the 88-octet GSM format and the UMTS format of TS 23.041 §9.4.2.</li>
+<li><a href="https://www.3gpp.org/DynaReport/22268.htm" target="_blank" rel="noopener">3GPP TS 22.268</a> V21.0.0, <em>Public Warning System (PWS) requirements</em>. §4.2 (idle mode reception), §4.6.4 (opt-out; limited service state), §6.2 (CMAS; presidential always presented).</li>
+<li><a href="https://www.3gpp.org/DynaReport/29168.htm" target="_blank" rel="noopener">3GPP TS 29.168</a> V19.0.0, <em>Cell Broadcast Centre interfaces with the Evolved Packet Core</em>.</li>
+<li><a href="https://www.etsi.org/deliver/etsi_tr/133900_133999/133969/17.01.00_60/tr_133969v170100p.pdf" target="_blank" rel="noopener">3GPP TR 33.969</a> V17.1.0, <em>Study on security aspects of Public Warning System (PWS)</em>. §6.1.2 (circumvention), §6.2.5.2 (no integrity protection in current deployments), §9 (key issues), §10 (conclusions).</li>
+<li>OASIS, <a href="https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.pdf" target="_blank" rel="noopener"><em>Common Alerting Protocol Version 1.2</em></a>. §3.3.4.1, digital signatures.</li>
+<li>OASIS, <a href="https://docs.oasis-open.org/emergency/cap/v1.2/ipaws-profile/v1.0/cap-v1.2-ipaws-profile-v1.0.pdf" target="_blank" rel="noopener"><em>CAP v1.2 USA Integrated Public Alert and Warning System Profile Version 1.0</em></a>.</li>
+<li>FEMA, <a href="https://content.govdelivery.com/attachments/USDHSFEMA/2024/09/11/file_attachments/2994434/IPAWS-OPEN-v4-02-06_InterfaceDesignGuide_Draft.pdf" target="_blank" rel="noopener"><em>IPAWS-OPEN Web-Service Interface Design Guidance</em></a> v4.02.06 (draft, September 2024). §4.1 (certificates), §4.2 (permissions), §8.2 (CAP signature required and verified), error codes 208 and 619.</li>
+<li><a href="https://www.law.cornell.edu/cfr/text/47/10.320" target="_blank" rel="noopener">47 CFR §10.320</a>, CMS provider gateway requirements.</li>
+<li>FEMA Emergency Management Institute, <a href="https://training.fema.gov/is/courseoverview.aspx?code=IS-247.c" target="_blank" rel="noopener">IS-247.C</a> (alert originators), IS-251.B (alerting administrators); IPAWS Monthly Proficiency Demonstrations.</li>
+<li>AOSP CellBroadcastReceiver <a href="https://android.googlesource.com/platform/packages/apps/CellBroadcastReceiver/+/refs/heads/main/res/values/config.xml" target="_blank" rel="noopener">default configuration</a>: <code>0x1112:rat=gsm, emergency=true, always_on=true</code>.</li>
+<li>AOSP CellBroadcastReceiver, <code>android17-release</code>: <a href="https://android.googlesource.com/platform/packages/apps/CellBroadcastReceiver/+/c303219d84c1c6b1133316c590e17a60699bba1a" target="_blank" rel="noopener">commit <code>c303219d</code></a> "Support Morocco CellBroadcast requirement" (authored 2026-03-18, merged 2026-03-24); <a href="https://android.googlesource.com/platform/packages/apps/CellBroadcastReceiver/+/refs/heads/android17-release/res/values-mcc604/config.xml" target="_blank" rel="noopener"><code>res/values-mcc604/config.xml</code></a>; <a href="https://android.googlesource.com/platform/packages/apps/CellBroadcastReceiver/+/refs/heads/android17-release/src/com/android/cellbroadcastreceiver/CellBroadcastAlertAudio.java" target="_blank" rel="noopener"><code>CellBroadcastAlertAudio.java</code></a>.</li>
+<li>G. Lee, J. Lee, J. Lee, Y. Im, M. Hollingsworth, E. Wustrow, D. Grunwald, S. Ha, <a href="https://par.nsf.gov/servlets/purl/10150578" target="_blank" rel="noopener">"This is Your President Speaking: Spoofing Alerts in 4G LTE Networks"</a>, ACM MobiSys 2019, pp. 404-416. DOI 10.1145/3307334.3326082. Best Paper Award.</li>
+<li><a href="https://www.3gpp.org/DynaReport/33809.htm" target="_blank" rel="noopener">3GPP TR 33.809</a> V18.1.0, <em>Study on 5G security enhancements against False Base Stations (FBS)</em>. §7.3 (network detection: not concluded).</li>
+<li>Z. Li et al., <a href="https://www.ndss-symposium.org/ndss2017/ndss-2017-programme/fbs-radar-uncovering-fake-base-stations-scale-wild/" target="_blank" rel="noopener">"FBS-Radar: Uncovering Fake Base Stations at Scale in the Wild"</a>, NDSS 2017.</li>
+<li>FCC Public Safety and Homeland Security Bureau, <a href="https://docs.fcc.gov/public/attachments/DOC-350119A1.pdf" target="_blank" rel="noopener"><em>Report and Recommendations: Hawaii Emergency Management Agency January 13, 2018 False Alert</em></a>, April 10, 2018 (DA 18-352).</li>
+<li>Hespress, <a href="https://en.hespress.com/149701-moroccos-ministry-of-interior-announces-ma-indar-national-mobile-alert-system.html" target="_blank" rel="noopener">"Morocco's Ministry of Interior announces MA-INDAR national mobile alert system"</a> (2026-11-23).</li>
+<li>Le360, <a href="https://en.le360.ma/society/ma-indar-what-to-know-about-moroccos-new-nationwide-phone-alert-system_5HLNN7PRXZDCZPV5XBLQADNBXM/" target="_blank" rel="noopener">"MA-INDAR: what to know about Morocco's new nationwide phone alert system"</a>.</li>
+<li>Le Matin, <a href="https://lematin.ma/nation/lancement-des-tests-du-systeme-dalerte-publique-par-telephone-ma-indar/377435" target="_blank" rel="noopener">launch of the MA-INDAR tests, with the test message text</a>.</li>
+<li>MAP, <a href="https://www.mapexpress.ma/actualite/societe-et-regions/indar-nouveau-dispositif-renforcer-gestion-proactive-risques-catastrophes-naturelles-responsable/" target="_blank" rel="noopener">interview with the DGRN director</a>.</li>
+<li>H24info, <a href="https://h24info.ma/maroc/maroc-ma-indar-nouveau-systeme-dalerte/" target="_blank" rel="noopener">"Maroc: MA-INDAR, nouveau système d'alerte"</a>.</li>
+<li>Le Brief, <a href="https://www.lebrief.ma/ma-indar-le-maroc-teste-son-systeme-dalerte-publique-100174208/" target="_blank" rel="noopener">"MA-INDAR: le Maroc teste son système d'alerte publique"</a>.</li>
+<li>Assahafa, <a href="https://en.assahafa.com/ma-indar-emergency-alert-system-records-successful-field-tests-ahead-of-december-launch" target="_blank" rel="noopener">MA-INDAR records successful field tests ahead of December launch</a> (2026-11-27).</li>
+<li>Medias24, <a href="https://medias24.com/2026/11/23/ma-indar-ce-quil-faut-savoir-sur-les-alertes-qui-arriveront-bientot-sur-vos-telephones-1793840/" target="_blank" rel="noopener">"MA-INDAR: ce qu'il faut savoir sur les alertes qui arriveront bientôt sur vos téléphones"</a> (2026-11-23).</li>
+</ul>
+<p class="closing"><em>Can its alerts be faked?</em> Not where the handshakes are. Only where they end.</p>
+
+    <nav class="links" aria-label="More case files">
+      <a href="https://saladin.su/articles/no-light/">Previous case file: No Light</a>
+      <a href="https://saladin.su/articles/origin-of-evil/">Origin of Evil</a>
+      <a href="https://saladin.su/">saladin.su</a>
+    </nav>
+<footer class="colophon">
+<p class="colophon-h">Colophon</p>
+<ul>
+<li><strong><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="miter"><path d="M5.5 1.5c-.8.8.8 1.6 0 2.4s.8 1.6 0 2.4"/><path d="M8.5 1.5c-.8.8.8 1.6 0 2.4s.8 1.6 0 2.4"/><path d="M2.5 7.5h9l-1 6h-7z"/><path d="M11.4 8.5h2.1v2.6h-2.5"/><path d="M1.5 15h11"/></svg>Fuel:</strong> <svg class="ico inl" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="miter"><g transform="rotate(35 8 8)"><ellipse cx="8" cy="8" rx="4.3" ry="6.3"/><path d="M8 2.2C6.3 5 9.7 11 8 13.8"/></g></svg>4 home-made espressos; 3 small berrads of atay (Moroccan mint tea), each 250 ml of water to <svg class="ico inl" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="miter"><path d="M8 2l5.5 3v6.2L8 14.2l-5.5-3V5z"/><path d="M2.5 5L8 8l5.5-3M8 8v6.2"/></svg>27 g of sugar, with 2 tbsp of dried tea leaves and around <svg class="ico inl" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 13Q3 4 13.5 2.5Q12 12 3 13z"/><path d="M3 13L11 5"/><path d="M6 10l-.4-2.4M6 10l2.4.4M8.5 7.5l-.3-2.2M8.5 7.5l2.2.3"/><path d="M3 13l-1.5 1.5"/></svg>6 mint leaves.</li>
+<li><strong><svg class="ico" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="square" stroke-linejoin="miter"><path d="M6 12.2V3.6l8-1.6v8.6"/><path d="M6 5.9l8-1.6"/><ellipse cx="4.2" cy="12.4" rx="1.9" ry="1.4" transform="rotate(-20 4.2 12.4)"/><ellipse cx="12.2" cy="10.8" rx="1.9" ry="1.4" transform="rotate(-20 12.2 10.8)"/></svg>Sound:</strong> <a href="https://youtu.be/aiGBY5DA398" target="_blank" rel="noopener">The Blaze, live at Cercle Odyssey, Mexico City</a>; <a href="https://youtu.be/rAOHJqJMYDA" target="_blank" rel="noopener">Underworld, Boiler Room London</a>.</li>
+<li><strong>Donations:</strong> welcome. Goal: a rig for the next case files, a shielded receive-only RF bench and an iOS lab. <a href="https://paypal.me/saladin0x1" target="_blank" rel="noopener">PayPal</a>, or USDC on BNB Smart Chain (BEP20) only: <code>0x1b5f469149ca8118cd8f1c4ec2265fda9e7a8cd6</code></li>
+</ul>
+</footer>
+  </article>
+
+  <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Zoomed figure">
+    <div class="bar"><span class="cap"></span><span class="ctl">
+      <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
+      <button type="button" data-z="fit">Fit</button>
+      <button type="button" data-z="in" aria-label="Zoom in">+</button>
+      <button type="button" data-z="close">Close</button>
+    </span></div>
+    <img alt="">
+    <div class="hint">scroll or pinch to zoom &middot; drag to pan &middot; double-click to toggle &middot; esc to close</div>
+  </div>
+  <script>
+  (function () {
+    var box = document.getElementById('zoom'), img = box.querySelector('img'), cap = box.querySelector('.cap');
+    var s = 1, x = 0, y = 0, fit = 1, ptrs = new Map(), pinch = null, start = null, opener = null;
+    function apply() { img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')'; }
+    function fitView() {
+      if (!img.naturalWidth) return;
+      var w = innerWidth, h = innerHeight, pad = 28, top = 54, bottom = 40;
+      fit = Math.min((w - pad * 2) / img.naturalWidth, (h - top - bottom) / img.naturalHeight, 1);
+      s = fit; x = (w - img.naturalWidth * s) / 2; y = top + (h - top - bottom - img.naturalHeight * s) / 2; apply();
+    }
+    function zoomAt(f, cx, cy) {
+      var ns = Math.min(Math.max(s * f, fit), Math.max(2, fit * 4));
+      x = cx - (cx - x) * (ns / s); y = cy - (cy - y) * (ns / s); s = ns; apply();
+    }
+    function open(src, text, from) {
+      opener = from; cap.textContent = text || '';
+      img.onload = fitView; img.src = src;
+      box.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+      box.querySelector('[data-z=close]').focus();
+      if (img.complete && img.naturalWidth) fitView();
+    }
+    function close() {
+      box.classList.remove('open', 'drag'); document.documentElement.style.overflow = '';
+      img.removeAttribute('src'); ptrs.clear(); pinch = null;
+      if (opener) opener.focus();
+    }
+    document.querySelectorAll('figure.move a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var c = a.parentNode.querySelector('figcaption');
+        open(a.getAttribute('href'), c ? c.textContent : '', a);
+      });
+    });
+    box.addEventListener('wheel', function (e) { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+    box.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button')) return;
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { box.setPointerCapture(e.pointerId); } catch (err) { /* capture is a nicety, not required */ }
+      if (ptrs.size === 1) start = { x: e.clientX, y: e.clientY, t: e.target };
+      if (ptrs.size === 2) { var p = Array.from(ptrs.values()); pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
+      box.classList.add('drag');
+    });
+    box.addEventListener('pointermove', function (e) {
+      if (!ptrs.has(e.pointerId)) return;
+      var prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (ptrs.size === 2) {
+        var p = Array.from(ptrs.values()), d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+        if (pinch) zoomAt(d / pinch, (p[0].x + p[1].x) / 2, (p[0].y + p[1].y) / 2);
+        pinch = d;
+      } else { x += e.clientX - prev.x; y += e.clientY - prev.y; apply(); }
+    });
+    function up(e) {
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.delete(e.pointerId);
+      if (ptrs.size < 2) pinch = null;
+      if (!ptrs.size) {
+        box.classList.remove('drag');
+        if (start && start.t === box && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 4) close();
+        start = null;
+      }
+    }
+    box.addEventListener('pointerup', up);
+    box.addEventListener('pointercancel', up);
+    box.addEventListener('dblclick', function (e) { if (s > fit * 1.05) fitView(); else zoomAt(2.5, e.clientX, e.clientY); });
+    box.querySelector('[data-z=in]').addEventListener('click', function () { zoomAt(1.4, innerWidth / 2, innerHeight / 2); });
+    box.querySelector('[data-z=out]').addEventListener('click', function () { zoomAt(1 / 1.4, innerWidth / 2, innerHeight / 2); });
+    box.querySelector('[data-z=fit]').addEventListener('click', fitView);
+    box.querySelector('[data-z=close]').addEventListener('click', close);
+    addEventListener('keydown', function (e) {
+      if (!box.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === '+' || e.key === '=') zoomAt(1.4, innerWidth / 2, innerHeight / 2);
+      else if (e.key === '-') zoomAt(1 / 1.4, innerWidth / 2, innerHeight / 2);
+      else if (e.key === '0') fitView();
+    });
+    addEventListener('resize', function () { if (box.classList.contains('open')) fitView(); });
+  })();
+  </script>
+
+</body>
+</html>
