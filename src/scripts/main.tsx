@@ -220,6 +220,12 @@ const ARTICLES = [
     meta: 'LIBC HOOK · RASP BYPASS',
     url: '/articles/no-light/',
   },
+  {
+    index: '07',
+    name: 'MA-INDAR',
+    meta: 'CELL BROADCAST · TRUST',
+    url: '/articles/can-ma-indar-alerts-be-faked/',
+  },
 ];
 
 const SelectedWork = memo(function SelectedWork() {
