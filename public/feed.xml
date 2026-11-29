@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>saladin.su case files</title>
+    <link>https://saladin.su/articles/</link>
+    <description>Every case file on saladin.su: vulnerability research, redacted disclosures and lab write-ups on web, mobile and telecom security.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 29 Nov 2026 08:00:00 GMT</lastBuildDate>
+    <atom:link href="https://saladin.su/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>What Is MA-INDAR, and Can Its Alerts Be Faked?</title>
+      <link>https://saladin.su/articles/can-ma-indar-alerts-be-faked/</link>
+      <guid isPermaLink="true">https://saladin.su/articles/can-ma-indar-alerts-be-faked/</guid>
+      <pubDate>Sat, 28 Nov 2026 08:00:00 GMT</pubDate>
+      <description>Morocco's MA-INDAR alert system explained: how cell broadcast reaches your phone, the authenticated chain behind it, and the one hop that runs on trust.</description>
+    </item>
+    <item>
+      <title>No Light - A Redacted Case File</title>
+      <link>https://saladin.su/articles/no-light/</link>
+      <guid isPermaLink="true">https://saladin.su/articles/no-light/</guid>
+      <pubDate>Sun, 22 Nov 2026 08:00:00 GMT</pubDate>
+      <description>How two function hooks defeated a mobile RASP, what the runtime's own cryptography did next, and the raw syscalls that closed it.</description>
+    </item>
+    <item>
+      <title>The Crowd Leech: A Case File</title>
+      <link>https://saladin.su/articles/the-crowd-leech/</link>
+      <guid isPermaLink="true">https://saladin.su/articles/the-crowd-leech/</guid>
+      <pubDate>Wed, 04 Nov 2026 08:00:00 GMT</pubDate>
+      <description>A Chrome extension recommended as harmless turned out to be a distributed LinkedIn scraping node. Thirty minutes of static reverse engineering, with receipts.</description>
+    </item>
+    <item>
+      <title>Working on It: A Redacted Case File</title>
+      <link>https://saladin.su/articles/working-on-it/</link>
+      <guid isPermaLink="true">https://saladin.su/articles/working-on-it/</guid>
+      <pubDate>Wed, 28 Oct 2026 08:00:00 GMT</pubDate>
+      <description>A public-by-design API key with private-by-consequence powers, five months of working on it, and the formal retest button nobody pressed.</description>
+    </item>
+    <item>
+      <title>Origin of Evil: A Redacted Case File</title>
+      <link>https://saladin.su/articles/origin-of-evil/</link>
+      <guid isPermaLink="true">https://saladin.su/articles/origin-of-evil/</guid>
+      <pubDate>Thu, 22 Oct 2026 08:00:00 GMT</pubDate>
+      <description>A chat widget's postMessage origin check was true for almost everyone. One missing negation, an SVG namespace XSS payload, and an attack that broke no RFC.</description>
+    </item>
+    <item>
+      <title>Flat-Pack Security — A Redacted Case File</title>
+      <link>https://saladin.su/articles/flat-pack-security/</link>
+      <guid isPermaLink="true">https://saladin.su/articles/flat-pack-security/</guid>
+      <pubDate>Wed, 21 Oct 2026 08:00:00 GMT</pubDate>
+      <description>A forgot-password form, one apostrophe and a database that answered back: unauthenticated RCE at a furniture retailer in three countries. Redacted case file.</description>
+    </item>
+    <item>
+      <title>CleanseMeMaybe — Craft CMS RCE via condition.config</title>
+      <link>https://saladin.su/articles/cleanse-me-maybe/</link>
+      <guid isPermaLink="true">https://saladin.su/articles/cleanse-me-maybe/</guid>
+      <pubDate>Tue, 20 Oct 2026 08:00:00 GMT</pubDate>
+      <description>How a JSON string walked past Craft CMS's config sanitizer: authenticated RCE, the PHP gadget chain, and the disclosure that almost wasn't. CVE-2026-78416.</description>
+    </item>
+  </channel>
+</rss>

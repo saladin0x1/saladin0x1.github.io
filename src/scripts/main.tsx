@@ -243,6 +243,14 @@ const SelectedWork = memo(function SelectedWork() {
             </div>
           </a>
         ))}
+        <a className="work-row" href="/articles/">
+          <div className="work-line">
+            <span className="work-index">··</span>
+            <span className="work-name">All case files</span>
+            <span className="work-leader"></span>
+            <span className="work-meta">INDEX · RSS</span>
+          </div>
+        </a>
       </div>
     </section>
   );

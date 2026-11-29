@@ -6,11 +6,13 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>No Light - A Redacted Case File | saladin.su</title>
+  <meta name="description" content="How two function hooks defeated a mobile RASP, what the runtime&#x27;s own cryptography did next, and the raw syscalls that closed it.">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="saladin.su">
   <meta property="og:url" content="https://saladin.su/articles/no-light/">
   <link rel="canonical" href="https://saladin.su/articles/no-light/">
+  <link rel="alternate" type="application/rss+xml" title="saladin.su case files" href="https://saladin.su/feed.xml">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="No Light - A Redacted Case File">
   <meta property="og:description" content="How two function hooks defeated a mobile RASP, what the runtime's own cryptography did next, and the raw syscalls that closed it.">
@@ -41,10 +43,14 @@
     "description": "How two function hooks defeated a mobile RASP, what the runtime's own cryptography did next, and the raw syscalls that closed it.",
     "image": "https://saladin.su/articles/no-light/og.png",
     "datePublished": "2026-11-22",
+    "dateModified": "2026-11-22",
     "author": { "@type": "Person", "name": "Salah-Eddine Elouali", "url": "https://saladin.su/" },
     "mainEntityOfPage": "https://saladin.su/articles/no-light/",
     "publisher": { "@type": "Person", "name": "Salah-Eddine Elouali", "url": "https://saladin.su/" }
   }
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "saladin.su", "item": "https://saladin.su/"}, {"@type": "ListItem", "position": 2, "name": "Case files", "item": "https://saladin.su/articles/"}, {"@type": "ListItem", "position": 3, "name": "No Light - A Redacted Case File", "item": "https://saladin.su/articles/no-light/"}]}
   </script>
 
   <style>
@@ -85,6 +91,8 @@
 
     .back { position: fixed; top: 26px; left: clamp(20px, 5vw, 56px); z-index: 10; font-size: 12px; letter-spacing: .1em; text-decoration: none; color: #666; }
     .back:hover { color: #d8d8d8; }
+    .back a { color: inherit; text-decoration: none; }
+    .back a:hover, .back a:focus-visible { color: #d8d8d8; outline: none; }
 
     article { max-width: 74ch; margin: 0 auto; padding: clamp(90px, 14vh, 150px) clamp(22px, 6vw, 40px) 90px; }
 
@@ -154,7 +162,7 @@
   </style>
 </head>
 <body>
-  <a class="back" href="/">← saladin.su</a>
+  <nav class="back" aria-label="Breadcrumb"><a href="/">&larr; saladin.su</a> / <a href="/articles/">case files</a></nav>
   <article>
     <p class="eyebrow">Security Research / Redacted Case File / Detection Bypass</p>
 
@@ -979,6 +987,12 @@ after:   sensors → raw svc syscalls → fs-magic check → dual-source
       <a href="https://github.com/saladin0x1/pinocchio">pinocchio</a>
       <a href="https://hackerone.com/saladin0x1">hackerone</a>
     </div>
+    <nav class="links" aria-label="More case files">
+      <a href="/articles/the-crowd-leech/">Previous case file: The Crowd Leech</a>
+      <a href="/articles/can-ma-indar-alerts-be-faked/">Next case file: MA-INDAR</a>
+      <a href="/articles/">All case files</a>
+      <a href="/">saladin.su</a>
+    </nav>
   </article>
 </body>
 </html>

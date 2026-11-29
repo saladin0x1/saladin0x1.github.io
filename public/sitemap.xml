@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://saladin.su/</loc></url>
+  <url><loc>https://saladin.su/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://saladin.su/cat/</loc></url>
-  <url><loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/</loc>
+  <url><loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/</loc><lastmod>2026-11-29</lastmod>
     <image:image><image:loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/schematics-03-datagram-sms-cb.webp</image:loc></image:image>
     <image:image><image:loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/tower-sheet1-elevation.webp</image:loc></image:image>
     <image:image><image:loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/schematics-06-handshake-map.webp</image:loc></image:image>
@@ -10,23 +10,24 @@
     <image:image><image:loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/schematics-02-sequence.webp</image:loc></image:image>
     <image:image><image:loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/mockmodem-morocco-alert.webp</image:loc></image:image>
   </url>
-  <url><loc>https://saladin.su/articles/cleanse-me-maybe/</loc></url>
-  <url><loc>https://saladin.su/articles/flat-pack-security/</loc>
+  <url><loc>https://saladin.su/articles/cleanse-me-maybe/</loc><lastmod>2026-10-21</lastmod></url>
+  <url><loc>https://saladin.su/articles/flat-pack-security/</loc><lastmod>2026-10-21</lastmod>
     <image:image><image:loc>https://saladin.su/articles/flat-pack-security/evidence-terminal.webp</image:loc></image:image>
     <image:image><image:loc>https://saladin.su/articles/flat-pack-security/evidence-phone.webp</image:loc></image:image>
     <image:image><image:loc>https://saladin.su/articles/flat-pack-security/evidence-sms.webp</image:loc></image:image>
     <image:image><image:loc>https://saladin.su/articles/flat-pack-security/evidence-dbs.webp</image:loc></image:image>
   </url>
-  <url><loc>https://saladin.su/articles/no-light/</loc></url>
-  <url><loc>https://saladin.su/articles/origin-of-evil/</loc></url>
-  <url><loc>https://saladin.su/articles/the-crowd-leech/</loc>
+  <url><loc>https://saladin.su/articles/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://saladin.su/articles/no-light/</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://saladin.su/articles/origin-of-evil/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://saladin.su/articles/the-crowd-leech/</loc><lastmod>2026-11-04</lastmod>
     <image:image><image:loc>https://saladin.su/articles/the-crowd-leech/thread-01-exchange.webp</image:loc></image:image>
     <image:image><image:loc>https://saladin.su/articles/the-crowd-leech/thread-02-verdict.webp</image:loc></image:image>
     <image:image><image:loc>https://saladin.su/articles/the-crowd-leech/thread-03-verdict-end.webp</image:loc></image:image>
     <image:image><image:loc>https://saladin.su/articles/the-crowd-leech/thread-04-dm-removal.webp</image:loc></image:image>
     <image:image><image:loc>https://saladin.su/articles/the-crowd-leech/verdict-snippet.webp</image:loc></image:image>
   </url>
-  <url><loc>https://saladin.su/articles/working-on-it/</loc>
+  <url><loc>https://saladin.su/articles/working-on-it/</loc><lastmod>2026-10-28</lastmod>
     <image:image><image:loc>https://saladin.su/articles/working-on-it/bypass-qr.webp</image:loc></image:image>
   </url>
 </urlset>

@@ -4,7 +4,7 @@ import path from 'node:path';
 const origin = 'https://saladin.su';
 const publicDir = path.resolve('public');
 const articleDir = path.join(publicDir, 'articles');
-const pages = [{ route: '/', images: [] }, { route: '/cat/', images: [] }];
+const pages = [{ route: '/', images: [], lastmod: '' }, { route: '/cat/', images: [], lastmod: '' }];
 
 function walk(directory) {
   if (!fs.existsSync(directory)) return [];
@@ -30,16 +30,33 @@ function articleImages(html, route) {
   return [...found];
 }
 
+// Last content change, from the page's own JSON-LD (dateModified, else datePublished).
+function lastmodOf(html) {
+  let best = '';
+  for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const data = JSON.parse(match[1]);
+      const date = data.dateModified || data.datePublished || '';
+      if (date > best) best = date;
+    } catch { /* not our concern here */ }
+  }
+  return best;
+}
+
 for (const file of walk(articleDir).filter((file) => file.endsWith('.html'))) {
   const relative = path.relative(publicDir, file).split(path.sep).join('/');
   const route = relative.endsWith('/index.html')
     ? `/${relative.slice(0, -'index.html'.length)}`
     : `/${relative}`;
-  pages.push({ route, images: articleImages(fs.readFileSync(file, 'utf8'), route) });
+  const html = fs.readFileSync(file, 'utf8');
+  pages.push({ route, images: articleImages(html, route), lastmod: lastmodOf(html) });
 }
 
-const entry = ({ route, images }) => {
-  const loc = `<loc>${escapeXml(`${origin}${route}`)}</loc>`;
+// The homepage lists every article, so it changes whenever one does.
+pages[0].lastmod = pages.reduce((max, page) => (page.lastmod > max ? page.lastmod : max), '');
+
+const entry = ({ route, images, lastmod }) => {
+  const loc = `<loc>${escapeXml(`${origin}${route}`)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}`;
   if (images.length === 0) return `  <url>${loc}</url>`;
   const imageTags = images.map((src) => `    <image:image><image:loc>${escapeXml(src)}</image:loc></image:image>`);
   return [`  <url>${loc}`, ...imageTags, '  </url>'].join('\n');

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Case File Card</title>
+<!-- Social card template for the case files (1200x630, the OpenGraph size).
+     Not deployed: design/ sits outside public/. Render one card per article with
+     headless Chrome, selecting the article by URL hash, for example:
+       Google Chrome --headless=new --hide-scrollbars --force-device-scale-factor=1
+         --window-size=1200,630 --virtual-time-budget=3000
+         --screenshot=public/articles/<slug>/og.png "file://.../design/og-card.html#<slug>"
+     The MA-INDAR and No Light cards were made separately and are not in this list. -->
+<style>
+  @font-face { font-family: 'Space Mono'; font-weight: 400; src: url('../public/fonts/space-mono-latin-400.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; background: #000; overflow: hidden; }
+  body {
+    font-family: 'Space Mono', ui-monospace, Menlo, monospace; color: #c9c9c9; -webkit-font-smoothing: antialiased;
+    background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 20px 20px;
+    display: grid; grid-template-columns: 1fr 330px; gap: 40px; padding: 60px 64px 52px;
+  }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; background: url('../public/noise.png') repeat; opacity: .05; }
+  .left { display: flex; flex-direction: column; min-width: 0; }
+  .eyebrow { color: #6a6a6a; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; }
+  h1 { margin-top: 34px; color: #ececec; font-weight: 400; font-size: 64px; line-height: 1.04; letter-spacing: -.045em; }
+  .sub { margin-top: 28px; max-width: 36ch; color: #8f8f8f; font-size: 20px; line-height: 1.5; }
+  .foot { margin-top: auto; display: flex; align-items: baseline; gap: 26px; font-size: 15px; letter-spacing: .08em; color: #6f6f6f; }
+  .foot .site { color: #bdbdbd; }
+  .foot .tag { color: #00ff00; }
+  .right { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; border-left: 1px dashed rgba(255,255,255,.14); padding-left: 30px; }
+  .no { font-size: 230px; line-height: .9; letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.42); }
+  .file { margin-top: 26px; color: #6a6a6a; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; }
+  .file b { color: #f97316; font-weight: 400; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+    <p class="foot"><span class="site">saladin.su</span><span class="tag" id="tag"></span></p>
+  </div>
+  <div class="right">
+    <div class="no" id="no"></div>
+    <p class="file">case file <b id="file"></b></p>
+  </div>
+<script>
+  // Wording comes from each article's own og:description and homepage meta line.
+  const CARDS = {
+    'cleanse-me-maybe': { no: '01', title: 'CleanseMeMaybe', tag: 'CVE-2026-78416 · RCE',
+      sub: 'An authenticated RCE found by hiding a payload in the one shape the sanitizer never inspected.' },
+    'flat-pack-security': { no: '02', title: 'Flat-Pack Security', tag: 'SQLi → RCE',
+      sub: 'Unauthenticated SQL injection to RCE at a furniture retailer, in three countries, by accident.' },
+    'origin-of-evil': { no: '03', title: 'Origin of Evil', tag: 'DOM XSS · postMessage',
+      sub: 'One missing negation turned an origin check into an open door. The attack violated no standard.' },
+    'working-on-it': { no: '04', title: 'Working on It', tag: 'API KEY · SCOPE',
+      sub: 'The report acquired handlers faster than the public credential lost powers.' },
+    'the-crowd-leech': { no: '05', title: 'The Crowd Leech', tag: 'GRAYWARE · SCRAPING',
+      sub: 'Not magic, not malware. A distributed scraping network wearing a Chrome extension.' },
+  };
+  const c = CARDS[location.hash.slice(1)];
+  if (c) {
+    document.getElementById('eyebrow').textContent = 'Security Research · Case File';
+    document.getElementById('title').textContent = c.title;
+    document.getElementById('sub').textContent = c.sub;
+    document.getElementById('tag').textContent = c.tag;
+    document.getElementById('no').textContent = c.no;
+    document.getElementById('file').textContent = c.no;
+  }
+</script>
+</body>
+</html>

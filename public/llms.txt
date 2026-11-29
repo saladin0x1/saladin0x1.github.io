@@ -8,7 +8,9 @@ Salah-Eddine Elouali publishes online as `saladin0x1`. His work and interests ce
 
 - [Home](https://saladin.su/): Personal profile, current status, social links, and links to security writing and research.
 - [Shadow Cat](https://saladin.su/cat/): Standalone interactive animation created for the site.
-- [Sitemap](https://saladin.su/sitemap.xml): Machine-readable index of public pages.
+- [Case files](https://saladin.su/articles/): Index of every article, newest first.
+- [RSS feed](https://saladin.su/feed.xml): Feed of every article.
+- [Sitemap](https://saladin.su/sitemap.xml): Machine-readable index of public pages and their images.
 
 ## Writing
 
