@@ -1,12 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>https://saladin.su/</loc></url>
   <url><loc>https://saladin.su/cat/</loc></url>
-  <url><loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/</loc></url>
+  <url><loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/</loc>
+    <image:image><image:loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/schematics-03-datagram-sms-cb.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/tower-sheet1-elevation.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/schematics-06-handshake-map.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/schematics-05-ours-vs-real-tower.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/schematics-02-sequence.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/can-ma-indar-alerts-be-faked/mockmodem-morocco-alert.webp</image:loc></image:image>
+  </url>
   <url><loc>https://saladin.su/articles/cleanse-me-maybe/</loc></url>
-  <url><loc>https://saladin.su/articles/flat-pack-security/</loc></url>
+  <url><loc>https://saladin.su/articles/flat-pack-security/</loc>
+    <image:image><image:loc>https://saladin.su/articles/flat-pack-security/evidence-terminal.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/flat-pack-security/evidence-phone.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/flat-pack-security/evidence-sms.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/flat-pack-security/evidence-dbs.webp</image:loc></image:image>
+  </url>
   <url><loc>https://saladin.su/articles/no-light/</loc></url>
   <url><loc>https://saladin.su/articles/origin-of-evil/</loc></url>
-  <url><loc>https://saladin.su/articles/the-crowd-leech/</loc></url>
-  <url><loc>https://saladin.su/articles/working-on-it/</loc></url>
+  <url><loc>https://saladin.su/articles/the-crowd-leech/</loc>
+    <image:image><image:loc>https://saladin.su/articles/the-crowd-leech/thread-01-exchange.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/the-crowd-leech/thread-02-verdict.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/the-crowd-leech/thread-03-verdict-end.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/the-crowd-leech/thread-04-dm-removal.webp</image:loc></image:image>
+    <image:image><image:loc>https://saladin.su/articles/the-crowd-leech/verdict-snippet.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://saladin.su/articles/working-on-it/</loc>
+    <image:image><image:loc>https://saladin.su/articles/working-on-it/bypass-qr.webp</image:loc></image:image>
+  </url>
 </urlset>

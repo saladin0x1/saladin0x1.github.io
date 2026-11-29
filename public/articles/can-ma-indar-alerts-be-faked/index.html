@@ -43,6 +43,7 @@
     "@type": "Article",
     "headline": "What Is MA-INDAR, and Can Its Alerts Be Faked?",
     "description": "Morocco's new alert system, the handshakes behind it, and the one hop that runs on trust.",
+    "image": "https://saladin.su/articles/can-ma-indar-alerts-be-faked/og.png",
     "datePublished": "2026-11-28",
     "author": {
         "@type": "Person",
@@ -240,7 +241,7 @@
 <h2><span class="no">03</span>What your phone actually receives</h2>
 <p>A cell-broadcast message is built from pages of 82 octets, padded if the text is shorter (<a href="https://www.3gpp.org/DynaReport/23041.htm" target="_blank" rel="noopener">TS 23.041</a> §9.3.19). How the pages are wrapped for the air depends on the radio generation; the end of this section shows each one. On 2G, every page travels as a fixed block. §9.4.1.1: "Each page of a CBS Message sent to the MS by the BTS is a fixed block of 88 octets." Six octets of header, then the 82 of content. That is the format my lab sends. Here it is, field by field:</p>
 <figure class="move">
-<a href="schematics-03-datagram-sms-cb.png"><img src="schematics-03-datagram-sms-cb.png" alt="One SMS-CB page, 88 octets" loading="lazy"></a>
+<a href="schematics-03-datagram-sms-cb.webp"><img src="schematics-03-datagram-sms-cb.webp" width="2200" height="874" alt="Diagram of one 88-octet cell-broadcast page as the lab builds it: serial number, message identifier, data coding scheme, page parameter and 82 octets of content" loading="lazy" decoding="async"></a>
 <figcaption><span class="fig">Fig. 1</span> One cell-broadcast page as the lab builds it: serial, channel, coding, page, then 82 octets of content. TS 23.041 §9.4.1.2.</figcaption>
 </figure>
 <table>
@@ -348,12 +349,12 @@
 <p>The Moroccan mapping is my inference, and I mark it as such: DGRN plays the originator and aggregator roles, and the three operators are the broadcasters. Everything inside that sentence is unknown.</p>
 <h2><span class="no">05</span>Where the handshake ends</h2>
 <figure class="move">
-<a href="tower-sheet1-elevation.png"><img src="tower-sheet1-elevation.png" alt="A typical lattice cell site, schematic" loading="lazy"></a>
+<a href="tower-sheet1-elevation.webp"><img src="tower-sheet1-elevation.webp" width="2200" height="3200" alt="Schematic elevation of a 43.5 m lattice cell tower with a numbered key: sector antennas, microwave dishes, feeder cables, climb ladder, equipment shelter and earthing" loading="lazy" decoding="async"></a>
 <figcaption><span class="fig">Fig. 2</span> A typical lattice cell site. Schematic, not to scale, nominal dimensions. Not a survey of any real site.</figcaption>
 </figure>
 <p>Follow the chain down and every hop has a lock on it, until the last one.</p>
 <figure class="move">
-<a href="schematics-06-handshake-map.png"><img src="schematics-06-handshake-map.png" alt="Where the handshake ends" loading="lazy"></a>
+<a href="schematics-06-handshake-map.webp"><img src="schematics-06-handshake-map.webp" width="2200" height="1112" alt="Handshake map of a national alert chain: authenticated hops from the alerting authority down to the base station, then the unsigned broadcast hop from tower to phone" loading="lazy" decoding="async"></a>
 <figcaption><span class="fig">Fig. 3</span> Every hop above the base station is authenticated. The broadcast itself is not. Upper hops follow the documented US chain; Morocco's internals are not public.</figcaption>
 </figure>
 <table>
@@ -413,13 +414,13 @@
 <p>I wanted to see what the phone does after the tower speaks, so I built a lab twin on Google's own test machinery.</p>
 <p>Android's compatibility test suite (CTS) ships a mock modem: a software radio that Google uses to test the telephony stack without hardware. I ported it out of the test suite into a standalone app and bound it to an emulator as its radio, through the framework's own test hook. All eight radio interface modules are live, the same set a real modem implements. A small Swift app on the Mac plays the base station: it builds the 88-octet page and sends it over a local socket, forwarded into the emulator. When the page arrives, the mock raises <code>newBroadcastSms</code>, the exact binder call a real baseband raises when a page comes off the air.</p>
 <figure class="move">
-<a href="schematics-05-ours-vs-real-tower.png"><img src="schematics-05-ours-vs-real-tower.png" alt="Real network versus the lab twin" loading="lazy"></a>
+<a href="schematics-05-ours-vs-real-tower.webp"><img src="schematics-05-ours-vs-real-tower.webp" width="2200" height="1100" alt="Comparison of the real network and the lab twin: a laptop tower and a loopback socket replace the air interface, and Android below the radio interface is unchanged" loading="lazy" decoding="async"></a>
 <figcaption><span class="fig">Fig. 4</span> The lab replaces the whole over-the-air half. Below the radio interface it is the same Android, untouched.</figcaption>
 </figure>
 <p>Everything below that call is stock Android. The only thing I faked is the sky.</p>
 <p>To make it Moroccan, the mock carries a parody network profile: <strong>Maroc Teleflop</strong>, mobile country code 604, a made-up network code. The phone registers to it like any other network, and the framework programs its alert channels for country code 604. My emulator's alert module predates Google's Morocco profile (section 08), so what it programs is the platform default plan.</p>
 <figure class="move">
-<a href="schematics-02-sequence.png"><img src="schematics-02-sequence.png" alt="One broadcast, step by step" loading="lazy"></a>
+<a href="schematics-02-sequence.webp"><img src="schematics-02-sequence.webp" width="2200" height="950" alt="Sequence diagram of one broadcast through the lab: the radio layer hands the page to the cell broadcast service, which decodes and de-duplicates it, then the receiver filters by channel and raises the alert" loading="lazy" decoding="async"></a>
 <figcaption><span class="fig">Fig. 5</span> One broadcast through the lab. The radio layer hands off, the cell broadcast service decodes and de-duplicates, the receiver filters by channel and raises the alert.</figcaption>
 </figure>
 <p>The receipts are three log excerpts from the live run. They show the phone defending itself as designed.</p>
@@ -438,7 +439,7 @@ pid 5421  com.google.android.cellbroadcastreceiver
 </code></pre>
 <p>Three processes, three owners: the radio, the telephony service, the alert app. Note the <code>location</code> field. The parser stamped the message with the network code, area code and cell ID of the parody network, taken from the phone's registration state. The alert does not arrive in a vacuum. It arrives on a phone that has a SIM and is registered to a network that exists, as far as the phone can tell.</p>
 <figure class="move">
-<a href="mockmodem-morocco-alert.png"><img src="mockmodem-morocco-alert.png" alt="The alert over the parody carrier" loading="lazy"></a>
+<a href="mockmodem-morocco-alert.webp"><img src="mockmodem-morocco-alert.webp" width="1080" height="2400" alt="Android emergency alert dialog showing a TEST message in Arabic and French, raised over Settings with the parody carrier Maroc Teleflop" loading="lazy" decoding="async"></a>
 <figcaption><span class="fig">Fig. 6</span> The stock alert dialog, raised over Settings showing the parody carrier Maroc Teleflop.</figcaption>
 </figure>
 <p><strong>Receipt 2: the de-duplication check.</strong> I sent the same page again, same serial number. <code>GsmCellBroadcastHandler: Duplicate message detected.</code> No dialog. The phone refused to repeat itself, exactly as TS 23.041 §8.2 asks.</p>

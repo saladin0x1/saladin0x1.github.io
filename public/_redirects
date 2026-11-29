@@ -5,3 +5,13 @@
 
 # Deliberately no wildcard SPA fallback. public/404.html provides a real 404.
 # Future articles should be emitted as static /articles/<slug>/index.html pages.
+
+# Article images moved to WebP (2026-11-29). Old PNG URLs redirect once.
+/articles/can-ma-indar-alerts-be-faked/schematics-02-sequence.png /articles/can-ma-indar-alerts-be-faked/schematics-02-sequence.webp 301
+/articles/can-ma-indar-alerts-be-faked/schematics-03-datagram-sms-cb.png /articles/can-ma-indar-alerts-be-faked/schematics-03-datagram-sms-cb.webp 301
+/articles/can-ma-indar-alerts-be-faked/schematics-05-ours-vs-real-tower.png /articles/can-ma-indar-alerts-be-faked/schematics-05-ours-vs-real-tower.webp 301
+/articles/can-ma-indar-alerts-be-faked/schematics-06-handshake-map.png /articles/can-ma-indar-alerts-be-faked/schematics-06-handshake-map.webp 301
+/articles/can-ma-indar-alerts-be-faked/tower-sheet1-elevation.png /articles/can-ma-indar-alerts-be-faked/tower-sheet1-elevation.webp 301
+/articles/can-ma-indar-alerts-be-faked/mockmodem-morocco-alert.png /articles/can-ma-indar-alerts-be-faked/mockmodem-morocco-alert.webp 301
+/articles/the-crowd-leech/verdict-snippet.png /articles/the-crowd-leech/verdict-snippet.webp 301
+/articles/working-on-it/bypass-qr.png /articles/working-on-it/bypass-qr.webp 301

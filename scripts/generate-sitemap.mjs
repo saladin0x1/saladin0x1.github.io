@@ -4,7 +4,7 @@ import path from 'node:path';
 const origin = 'https://saladin.su';
 const publicDir = path.resolve('public');
 const articleDir = path.join(publicDir, 'articles');
-const urls = ['/', '/cat/'];
+const pages = [{ route: '/', images: [] }, { route: '/cat/', images: [] }];
 
 function walk(directory) {
   if (!fs.existsSync(directory)) return [];
@@ -14,19 +14,43 @@ function walk(directory) {
   });
 }
 
+function escapeXml(value) {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// In-article images (<img src>), resolved against the page URL, for Google's image sitemap.
+// Empty and data: sources (e.g. the zoom lightbox placeholder) are skipped.
+function articleImages(html, route) {
+  const found = new Set();
+  for (const match of html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) {
+    const src = match[1];
+    if (!src || src.startsWith('data:')) continue;
+    found.add(new URL(src, `${origin}${route}`).href);
+  }
+  return [...found];
+}
+
 for (const file of walk(articleDir).filter((file) => file.endsWith('.html'))) {
   const relative = path.relative(publicDir, file).split(path.sep).join('/');
   const route = relative.endsWith('/index.html')
     ? `/${relative.slice(0, -'index.html'.length)}`
     : `/${relative}`;
-  urls.push(route);
+  pages.push({ route, images: articleImages(fs.readFileSync(file, 'utf8'), route) });
 }
 
+const entry = ({ route, images }) => {
+  const loc = `<loc>${escapeXml(`${origin}${route}`)}</loc>`;
+  if (images.length === 0) return `  <url>${loc}</url>`;
+  const imageTags = images.map((src) => `    <image:image><image:loc>${escapeXml(src)}</image:loc></image:image>`);
+  return [`  <url>${loc}`, ...imageTags, '  </url>'].join('\n');
+};
+
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((route) => `  <url><loc>${origin}${route}</loc></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${pages.map(entry).join('\n')}
 </urlset>
 `;
 
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), xml);
-console.log(`sitemap: ${urls.length} URL${urls.length === 1 ? '' : 's'}`);
+const imageCount = pages.reduce((sum, page) => sum + page.images.length, 0);
+console.log(`sitemap: ${pages.length} URL${pages.length === 1 ? '' : 's'}, ${imageCount} image${imageCount === 1 ? '' : 's'}`);
