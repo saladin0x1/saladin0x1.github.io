@@ -6,6 +6,9 @@
 # Deliberately no wildcard SPA fallback. public/404.html provides a real 404.
 # Future articles should be emitted as static /articles/<slug>/index.html pages.
 
+# RFC 9116 lives under /.well-known; keep the legacy discovery path useful.
+/security.txt /.well-known/security.txt 301
+
 # Article images moved to WebP (2026-11-29). Old PNG URLs redirect once.
 /articles/can-ma-indar-alerts-be-faked/schematics-02-sequence.png /articles/can-ma-indar-alerts-be-faked/schematics-02-sequence.webp 301
 /articles/can-ma-indar-alerts-be-faked/schematics-03-datagram-sms-cb.png /articles/can-ma-indar-alerts-be-faked/schematics-03-datagram-sms-cb.webp 301

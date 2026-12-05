@@ -1,0 +1,9 @@
+# Hello. There is not much treasure here.
+# The front end is static and hosted on Cloudflare Pages.
+# No admin dashboard. No user accounts. No database. No shit.
+# If you still want to talk security, say hello.
+
+Contact: mailto:0x1@saladin.su
+Expires: 2027-12-04T17:14:54.000Z
+Preferred-Languages: en
+Canonical: https://saladin.su/.well-known/security.txt
