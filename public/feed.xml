@@ -5,8 +5,15 @@
     <link>https://saladin.su/articles/</link>
     <description>Every case file on saladin.su: vulnerability research, redacted disclosures and lab write-ups on web, mobile and telecom security.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:00:00 GMT</lastBuildDate>
     <atom:link href="https://saladin.su/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Unversioned: A Case File</title>
+      <link>https://saladin.su/articles/unversioned/</link>
+      <guid isPermaLink="true">https://saladin.su/articles/unversioned/</guid>
+      <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Public technical record for CVE-2026-79361 and MITRE's Reserved but Public process: vendor-confirmed DOM XSS in the unversioned Real3D Flipbook Shopify app.</description>
+    </item>
     <item>
       <title>What Is MA-INDAR, and Can Its Alerts Be Faked?</title>
       <link>https://saladin.su/articles/can-ma-indar-alerts-be-faked/</link>

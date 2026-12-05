@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="940" viewBox="0 0 2200 940" role="img" aria-labelledby="title desc">
+  <title id="title">Two disclosure clocks</title>
+  <desc id="desc">A hand-built timeline comparing the exact fourteen days from report to vendor fix with the CVE process, whose assignment is only dated as after September in the available correspondence.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#151515" stroke-width="1"/>
+      <path d="M0 20H40M20 0V40" fill="none" stroke="#0d0d0d" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#f97316"/>
+    </marker>
+    <pattern id="uncertain" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="16" height="16" fill="#141414"/>
+      <path d="M0 0V16" stroke="#383838" stroke-width="4"/>
+    </pattern>
+    <style><![CDATA[
+      @font-face { font-family: 'Space Mono'; src: url('/fonts/space-mono-latin-400.woff2') format('woff2'); font-weight: 400; }
+      .mono { font-family: 'Space Mono', ui-monospace, monospace; font-weight: 400; }
+      .eyebrow { fill: #666; font-size: 24px; letter-spacing: 7px; }
+      .heading { fill: #ececec; font-size: 54px; letter-spacing: -2px; }
+      .lane { fill: #727272; font-size: 22px; letter-spacing: 4px; }
+      .label { fill: #a9a9a9; font-size: 23px; }
+      .event { fill: #949494; font-size: 21px; }
+      .date { fill: #d0d0d0; }
+      .month { fill: #727272; font-size: 20px; letter-spacing: 4px; }
+      .kicker { fill: #929292; font-size: 25px; }
+      .micro { fill: #646464; font-size: 17px; letter-spacing: 2px; }
+    ]]></style>
+  </defs>
+
+  <rect width="2200" height="940" fill="#000"/>
+  <rect width="2200" height="940" fill="url(#grid)"/>
+  <rect x="28" y="28" width="2144" height="884" fill="none" stroke="#292929" stroke-width="2"/>
+
+  <text class="mono eyebrow" x="80" y="92">EXHIBIT 05 · THE TWO CLOCKS</text>
+  <text class="mono heading" x="80" y="170">The paperwork was the long pole</text>
+
+  <!-- Shared time scale: Jul 1 through Dec 31 -->
+  <g>
+    <text class="mono lane" x="80" y="300">FIX CLOCK</text>
+    <line x1="300" y1="292" x2="2110" y2="292" stroke="#242424" stroke-width="2"/>
+    <rect x="447" y="275" width="137" height="34" fill="#c75d18"/>
+    <path d="M447 266V318M584 266V318" stroke="#f0a463" stroke-width="2"/>
+    <text class="mono label" x="610" y="302" fill="#f0a463">report → fix · 14 days</text>
+
+    <text class="mono lane" x="80" y="410">RECORD CLOCK</text>
+    <line x1="300" y1="402" x2="2110" y2="402" stroke="#242424" stroke-width="2"/>
+    <rect x="584" y="385" width="621" height="34" fill="#242424" stroke="#777" stroke-width="2"/>
+    <rect x="1205" y="385" width="629" height="34" fill="url(#uncertain)" stroke="#777" stroke-width="2" stroke-dasharray="8 7"/>
+    <text class="mono label" x="610" y="412">fix → CVE process</text>
+    <text class="mono label" x="1230" y="412">assignment after Sep · exact day not recorded</text>
+  </g>
+
+  <!-- Event guides -->
+  <path d="M447 465V650" stroke="#3f3f3f" stroke-width="2" stroke-dasharray="4 8"/>
+  <path d="M1205 465V650" stroke="#3f3f3f" stroke-width="2" stroke-dasharray="4 8"/>
+  <path d="M1834 465V650" stroke="#3f3f3f" stroke-width="2" stroke-dasharray="4 8"/>
+
+  <!-- July event cluster -->
+  <g transform="translate(475 488)">
+    <circle cx="0" cy="0" r="7" fill="#f97316"/>
+    <text class="mono event" x="22" y="7"><tspan class="date">07-15</tspan> reported to vendor</text>
+    <circle cx="0" cy="45" r="7" fill="#c9c9c9"/>
+    <text class="mono event" x="22" y="52"><tspan class="date">07-28</tspan> filed with platform · Informative same day</text>
+    <circle cx="0" cy="90" r="7" fill="#3fb950"/>
+    <text class="mono event" x="22" y="97"><tspan class="date">07-29</tspan> fix deployed</text>
+  </g>
+
+  <!-- Assignment window and reservation -->
+  <g>
+    <rect x="1230" y="475" width="520" height="70" fill="#070707" stroke="#4d4d4d" stroke-width="2" stroke-dasharray="8 7"/>
+    <circle cx="1255" cy="510" r="7" fill="#3fb950"/>
+    <text class="mono event" x="1277" y="517"><tspan class="date">post-09</tspan> CVE-2026-79361 assigned</text>
+    <text class="mono event" x="1277" y="542">exact assignment date not stated</text>
+  </g>
+  <g transform="translate(1810 585)">
+    <circle cx="0" cy="0" r="7" fill="#c9c9c9"/>
+    <text class="mono event" x="-22" y="7" text-anchor="end"><tspan class="date">12-04</tspan> record RESERVED</text>
+  </g>
+
+  <!-- Month axis -->
+  <line x1="300" y1="700" x2="2110" y2="700" stroke="#5a5a5a" stroke-width="2"/>
+  <g stroke="#5a5a5a" stroke-width="2">
+    <path d="M300 690V712"/><path d="M605 690V712"/><path d="M910 690V712"/>
+    <path d="M1205 690V712"/><path d="M1510 690V712"/><path d="M1805 690V712"/><path d="M2110 690V712"/>
+  </g>
+  <text class="mono month" x="300" y="750" text-anchor="middle">JUL</text>
+  <text class="mono month" x="605" y="750" text-anchor="middle">AUG</text>
+  <text class="mono month" x="910" y="750" text-anchor="middle">SEP</text>
+  <text class="mono month" x="1205" y="750" text-anchor="middle">OCT</text>
+  <text class="mono month" x="1510" y="750" text-anchor="middle">NOV</text>
+  <text class="mono month" x="1805" y="750" text-anchor="middle">DEC</text>
+
+  <!-- Footer -->
+  <text class="mono kicker" x="80" y="835">Fourteen days to fix. <tspan fill="#dedede">The record took months; the exact assignment day is not preserved.</tspan></text>
+  <text class="mono micro" x="1690" y="875">SALADIN.SU · CASE FILE 08</text>
+</svg>

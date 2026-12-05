@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1120" viewBox="0 0 2200 1120" role="img" aria-labelledby="title desc">
+  <title id="title">One string, two readers</title>
+  <desc id="desc">The same conceptual JavaScript URL is shown twice. The JavaScript parser treats the double slash as a line comment, while the application suffix check extracts the final pdf segment and returns pass.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#151515" stroke-width="1"/>
+      <path d="M0 20H40M20 0V40" fill="none" stroke="#0d0d0d" stroke-width="1"/>
+    </pattern>
+    <marker id="orangeArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#f97316"/>
+    </marker>
+    <marker id="greenArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#3fb950"/>
+    </marker>
+    <style><![CDATA[
+      @font-face { font-family: 'Space Mono'; src: url('/fonts/space-mono-latin-400.woff2') format('woff2'); font-weight: 400; }
+      .mono { font-family: 'Space Mono', ui-monospace, monospace; font-weight: 400; }
+      .eyebrow { fill: #666; font-size: 24px; letter-spacing: 7px; }
+      .heading { fill: #ececec; font-size: 54px; letter-spacing: -2px; }
+      .laneTitle { font-size: 28px; letter-spacing: 4px; }
+      .code { font-size: 48px; }
+      .body { fill: #9a9a9a; font-size: 29px; }
+      .small { fill: #858585; font-size: 25px; }
+      .resultLabel { fill: #777; font-size: 20px; letter-spacing: 4px; }
+      .result { fill: #dedede; font-size: 29px; }
+      .kicker { fill: #929292; font-size: 29px; }
+      .micro { fill: #646464; font-size: 18px; letter-spacing: 2px; }
+    ]]></style>
+  </defs>
+
+  <rect width="2200" height="1120" fill="#000"/>
+  <rect width="2200" height="1120" fill="url(#grid)"/>
+  <rect x="28" y="28" width="2144" height="1064" fill="none" stroke="#292929" stroke-width="2"/>
+
+  <text class="mono eyebrow" x="80" y="92">EXHIBIT 02 · THE SUFFIX</text>
+  <text class="mono heading" x="80" y="170">One string, two readers</text>
+
+  <!-- Reader 01: JavaScript parser -->
+  <g>
+    <rect x="80" y="230" width="2040" height="315" fill="#030303" stroke="#8b4b20" stroke-width="2"/>
+    <text class="mono laneTitle" x="125" y="282" fill="#f0a463">READER 01 · JAVASCRIPT PARSER</text>
+
+    <text class="mono code" x="150" y="375" fill="#d8d8d8">javascript:</text>
+    <text class="mono code" x="485" y="375" fill="#b8b8b8">[attacker code]</text>
+    <text class="mono code" x="1010" y="375" fill="#f0a463">//</text>
+    <text class="mono code" x="1070" y="375" fill="#666">.pdf</text>
+
+    <path d="M1034 397V438H1370" fill="none" stroke="#f97316" stroke-width="3" marker-end="url(#orangeArrow)"/>
+    <text class="mono body" x="1010" y="480" fill="#f0a463">// starts a line comment</text>
+    <text class="mono small" x="1010" y="515">the trailing .pdf is ignored at end of source</text>
+
+    <rect x="1530" y="300" width="510" height="160" fill="#070707" stroke="#f97316" stroke-width="2" stroke-dasharray="9 8"/>
+    <text class="mono resultLabel" x="1570" y="340">PARSER RESULT</text>
+    <text class="mono result" x="1570" y="390">attacker code executes</text>
+    <text class="mono small" x="1570" y="430">.pdf remains inside the comment</text>
+  </g>
+
+  <!-- Same bytes separator -->
+  <g>
+    <path d="M80 575H890M1310 575H2120" stroke="#2d2d2d" stroke-width="2"/>
+    <text class="mono micro" x="940" y="582">SAME BYTES</text>
+  </g>
+
+  <!-- Reader 02: suffix check -->
+  <g>
+    <rect x="80" y="610" width="2040" height="330" fill="#030303" stroke="#376c43" stroke-width="2"/>
+    <text class="mono laneTitle" x="125" y="662" fill="#76c68a">READER 02 · APPLICATION SUFFIX CHECK</text>
+
+    <text class="mono code" x="150" y="755" fill="#666">javascript:</text>
+    <text class="mono code" x="485" y="755" fill="#666">[attacker code]</text>
+    <text class="mono code" x="1010" y="755" fill="#777">//</text>
+    <text class="mono code" x="1070" y="755" fill="#76c68a">.pdf</text>
+
+    <text class="mono small" x="150" y="825">p.split(".").pop().toLowerCase().split("?")[0]</text>
+    <path d="M850 842V880" stroke="#3fb950" stroke-width="3" marker-end="url(#greenArrow)"/>
+    <text class="mono body" x="810" y="914" fill="#76c68a">"pdf"</text>
+
+    <rect x="1660" y="700" width="380" height="160" fill="#070707" stroke="#3fb950" stroke-width="2" stroke-dasharray="9 8"/>
+    <text class="mono resultLabel" x="1700" y="740">CHECK RESULT</text>
+    <text class="mono result" x="1700" y="800" fill="#76c68a">PASS</text>
+    <text class="mono small" x="1700" y="840">scheme never inspected</text>
+  </g>
+
+  <path d="M80 985H2120" stroke="#242424" stroke-width="2"/>
+  <text class="mono kicker" x="80" y="1045">The check reads characters. <tspan fill="#dedede">The browser reads syntax.</tspan></text>
+  <text class="mono micro" x="1690" y="1065">SALADIN.SU · CASE FILE 08</text>
+</svg>

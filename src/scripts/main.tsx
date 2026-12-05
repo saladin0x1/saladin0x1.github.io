@@ -226,6 +226,12 @@ const ARTICLES = [
     meta: 'CELL BROADCAST · TRUST',
     url: '/articles/can-ma-indar-alerts-be-faked/',
   },
+  {
+    index: '08',
+    name: 'Unversioned',
+    meta: 'CVE-2026-79361 · RBP',
+    url: '/articles/unversioned/',
+  },
 ];
 
 const SelectedWork = memo(function SelectedWork() {

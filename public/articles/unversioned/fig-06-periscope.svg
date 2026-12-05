@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1200" viewBox="0 0 2200 1200" role="img" aria-labelledby="title desc">
+  <title id="title">The popup is the periscope</title>
+  <desc id="desc">A hand-built technical line drawing mapping the attacker page to a submarine, its WindowProxy and postMessage channel to a periscope, and the vulnerable app-proxy popup to the periscope head on the merchant storefront origin.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#151515" stroke-width="1"/>
+      <path d="M0 20H40M20 0V40" fill="none" stroke="#0d0d0d" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10202d" stop-opacity="0.58"/>
+      <stop offset="1" stop-color="#05090c" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10171c"/>
+      <stop offset="1" stop-color="#070a0c"/>
+    </linearGradient>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#f97316"/>
+    </marker>
+    <style><![CDATA[
+      @font-face { font-family: 'Space Mono'; src: url('/fonts/space-mono-latin-400.woff2') format('woff2'); font-weight: 400; }
+      .mono { font-family: 'Space Mono', ui-monospace, monospace; font-weight: 400; }
+      .eyebrow { fill: #666; font-size: 24px; letter-spacing: 7px; }
+      .heading { fill: #ececec; font-size: 54px; letter-spacing: -2px; }
+      .label { fill: #c9c9c9; font-size: 24px; }
+      .small { fill: #858585; font-size: 20px; }
+      .micro { fill: #686868; font-size: 17px; letter-spacing: 2px; }
+      .accent { fill: #f0a463; }
+      .green { fill: #76c68a; }
+      .line { stroke: #bdbdbd; stroke-width: 3; fill: none; }
+      .dim { stroke: #5d5d5d; stroke-width: 2; fill: none; }
+      .dash { stroke: #666; stroke-width: 2; stroke-dasharray: 10 10; fill: none; }
+      .orange { stroke: #f97316; stroke-width: 4; fill: none; }
+    ]]></style>
+  </defs>
+
+  <rect width="2200" height="1200" fill="#000"/>
+  <rect width="2200" height="1200" fill="url(#grid)"/>
+  <rect x="28" y="28" width="2144" height="1144" fill="none" stroke="#292929" stroke-width="2"/>
+
+  <text class="mono eyebrow" x="80" y="92">EXHIBIT 06 · DELIVERY MODEL</text>
+  <text class="mono heading" x="80" y="170">The popup is the periscope</text>
+
+  <!-- Storefront region -->
+  <text class="mono micro" x="80" y="245">MERCHANT STOREFRONT ORIGIN · FIRST PARTY · TRUSTED</text>
+  <g transform="translate(80 278)">
+    <rect width="250" height="50" fill="#050505" stroke="#555" stroke-width="2"/>
+    <text class="mono small" x="20" y="33">non-HttpOnly cookies</text>
+    <rect x="268" width="170" height="50" fill="#050505" stroke="#555" stroke-width="2"/>
+    <text class="mono small" x="288" y="33">/cart.js</text>
+    <rect x="456" width="190" height="50" fill="#050505" stroke="#555" stroke-width="2"/>
+    <text class="mono small" x="476" y="33">DOM control</text>
+    <rect x="664" width="270" height="50" fill="#050505" stroke="#555" stroke-width="2"/>
+    <text class="mono small" x="684" y="33">trusted-domain UI</text>
+  </g>
+  <text class="mono small green" x="80" y="370">same-origin access begins only after script execution</text>
+
+  <!-- Popup callout -->
+  <g transform="translate(1510 210)">
+    <rect width="570" height="170" fill="#050505" stroke="#a4a4a4" stroke-width="2"/>
+    <text class="mono label" x="26" y="42">APP-PROXY POPUP</text>
+    <text class="mono small" x="26" y="78">top-level navigation to merchant origin</text>
+    <text class="mono small" x="26" y="108">eligible SameSite=Lax cookies attach</text>
+    <text class="mono small" x="26" y="138">the listener accepts the message</text>
+    <text class="mono small" x="26" y="164">without checking origin or source</text>
+  </g>
+  <path d="M1510 310H1428L1390 278" class="dash"/>
+
+  <!-- Waterline and origin boundary -->
+  <rect x="28" y="450" width="2144" height="722" fill="url(#water)"/>
+  <path d="M28 450H2172" class="dash"/>
+  <path d="M60 432q18-18 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0" fill="none" stroke="#3d5261" stroke-width="3"/>
+  <text class="mono micro" x="80" y="485">ATTACKER ORIGIN BELOW · STOREFRONT ORIGIN ABOVE</text>
+  <text class="mono small" x="1550" y="486">top-level navigation carries eligible Lax cookies</text>
+
+  <!-- Real submarine hull -->
+  <path d="M342 760
+           C470 704 655 675 920 668
+           L1700 668
+           C1845 668 1960 714 2030 790
+           C1970 890 1830 925 1630 932
+           L690 932
+           C535 930 405 887 330 817
+           C310 797 314 777 342 760Z"
+        fill="url(#hull)" stroke="#d0d0d0" stroke-width="4"/>
+  <path d="M372 808C680 772 1120 766 1915 796" class="dim"/>
+  <path d="M460 852C780 890 1270 892 1785 858" class="dim"/>
+  <path d="M730 916H1620" class="dim"/>
+
+  <!-- Stern and propeller -->
+  <path d="M335 770L225 700L265 804L225 906L340 827" fill="#090d10" stroke="#bdbdbd" stroke-width="4"/>
+  <path d="M270 764H205" class="line"/>
+  <circle cx="178" cy="764" r="16" fill="#050505" stroke="#bdbdbd" stroke-width="3"/>
+  <path d="M178 748C130 664 125 741 164 764C126 788 137 864 178 780C218 864 229 788 192 764C231 741 224 664 178 748Z" fill="none" stroke="#bdbdbd" stroke-width="4"/>
+  <path d="M242 736L292 690L316 756" fill="#090d10" stroke="#bdbdbd" stroke-width="3"/>
+  <path d="M242 792L292 838L316 808" fill="#090d10" stroke="#bdbdbd" stroke-width="3"/>
+
+  <!-- Bow and panel details -->
+  <path d="M1810 738C1900 756 1955 786 1988 814" class="dim"/>
+  <path d="M1810 864C1892 852 1952 830 1988 814" class="dim"/>
+  <path d="M1770 802h138" class="dim"/>
+  <path d="M1855 774q48 30 0 60" class="dim"/>
+  <ellipse cx="1750" cy="753" rx="54" ry="16" fill="#070a0c" stroke="#858585" stroke-width="3"/>
+  <path d="M1642 730v180M1540 730v185M690 718v200" class="dim" opacity="0.6"/>
+  <g fill="#070a0c" stroke="#777" stroke-width="2">
+    <rect x="720" y="724" width="58" height="16"/>
+    <rect x="796" y="724" width="58" height="16"/>
+    <rect x="872" y="724" width="58" height="16"/>
+    <rect x="948" y="724" width="58" height="16"/>
+    <rect x="1024" y="724" width="58" height="16"/>
+    <rect x="1100" y="724" width="58" height="16"/>
+    <rect x="1176" y="724" width="58" height="16"/>
+    <rect x="1252" y="724" width="58" height="16"/>
+    <rect x="1328" y="724" width="58" height="16"/>
+    <rect x="1404" y="724" width="58" height="16"/>
+  </g>
+
+  <!-- Conning tower -->
+  <path d="M1030 668L1070 560H1328L1380 668Z" fill="#0b1115" stroke="#d0d0d0" stroke-width="4"/>
+  <path d="M1080 560L1110 524H1290L1320 560" fill="#0b1115" stroke="#d0d0d0" stroke-width="4"/>
+  <rect x="1130" y="590" width="82" height="52" rx="8" fill="#070a0c" stroke="#777" stroke-width="2"/>
+  <circle cx="1272" cy="595" r="18" fill="#070a0c" stroke="#858585" stroke-width="3"/>
+  <rect x="1302" y="581" width="26" height="16" fill="#070a0c" stroke="#858585" stroke-width="2"/>
+  <path d="M1054 612H990L925 646H1040" class="dim"/>
+
+  <!-- Periscope, actual bent tube -->
+  <path d="M1196 526V300Q1196 246 1250 246H1350" stroke="#d5d5d5" stroke-width="30" fill="none" stroke-linejoin="round"/>
+  <path d="M1196 526V300Q1196 246 1250 246H1350" stroke="#080b0d" stroke-width="20" fill="none" stroke-linejoin="round"/>
+  <rect x="1340" y="224" width="74" height="44" rx="8" fill="#080b0d" stroke="#d5d5d5" stroke-width="4"/>
+  <ellipse cx="1410" cy="246" rx="9" ry="18" fill="#050505" stroke="#d5d5d5" stroke-width="3"/>
+
+  <!-- Message path from attacker page to popup -->
+  <path d="M1450 650H1218V300Q1218 246 1272 246H1398" class="orange" marker-end="url(#arrowOrange)"/>
+  <g transform="translate(820 316)">
+    <rect width="330" height="72" fill="#050505" stroke="#f97316" stroke-width="2" stroke-dasharray="8 7"/>
+    <text class="mono small accent" x="18" y="29">WindowProxy + postMessage</text>
+    <text class="mono small accent" x="18" y="57">{ type, url }</text>
+  </g>
+  <path d="M1150 352H1218" stroke="#f97316" stroke-width="2" stroke-dasharray="7 7"/>
+
+  <!-- Hull identity and joke -->
+  <rect x="690" y="780" width="920" height="124" fill="#0a0f13" opacity="0.96"/>
+  <text class="mono label" x="830" y="815">ATTACKER PAGE · ATTACKER ORIGIN</text>
+  <text class="mono small" x="790" y="852">retains a WindowProxy but cannot read the popup</text>
+  <text class="mono small" x="876" y="884">it can only send the message</text>
+
+  <!-- Footer -->
+  <path d="M80 1055H2120" stroke="#242424" stroke-width="2"/>
+  <text class="mono label" x="80" y="1115">The attacker never boards the storefront. <tspan fill="#e3e3e3">It opens a window and sends one message.</tspan></text>
+  <text class="mono micro" x="1690" y="1140">SALADIN.SU · CASE FILE 08</text>
+</svg>

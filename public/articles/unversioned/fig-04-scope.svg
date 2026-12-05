@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1080" viewBox="0 0 2200 1080" role="img" aria-labelledby="title desc">
+  <title id="title">The app-proxy scope paradox</title>
+  <desc id="desc">The vulnerable app-proxy route is app-owned code served inside the merchant storefront origin, where it can reach first-party cookies, cart endpoints, the page DOM, and trusted-domain user interface.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#151515" stroke-width="1"/>
+      <path d="M0 20H40M20 0V40" fill="none" stroke="#0d0d0d" stroke-width="1"/>
+    </pattern>
+    <style><![CDATA[
+      @font-face { font-family: 'Space Mono'; src: url('/fonts/space-mono-latin-400.woff2') format('woff2'); font-weight: 400; }
+      .mono { font-family: 'Space Mono', ui-monospace, monospace; font-weight: 400; }
+      .eyebrow { fill: #666; font-size: 24px; letter-spacing: 7px; }
+      .heading { fill: #ececec; font-size: 54px; letter-spacing: -2px; }
+      .title { fill: #dedede; font-size: 26px; }
+      .body { fill: #929292; font-size: 21px; }
+      .small { fill: #858585; font-size: 19px; }
+      .accent { fill: #f0a463; font-size: 22px; }
+      .quote { fill: #a0a0a0; font-size: 21px; }
+      .micro { fill: #646464; font-size: 17px; letter-spacing: 2px; }
+    ]]></style>
+  </defs>
+
+  <rect width="2200" height="1080" fill="#000"/>
+  <rect width="2200" height="1080" fill="url(#grid)"/>
+  <rect x="28" y="28" width="2144" height="1024" fill="none" stroke="#292929" stroke-width="2"/>
+
+  <text class="mono eyebrow" x="80" y="92">EXHIBIT 04 · SCOPE</text>
+  <text class="mono heading" x="80" y="170">First-party paint, third-party code</text>
+
+  <!-- Storefront origin container -->
+  <rect x="80" y="235" width="2040" height="520" fill="#030303" stroke="#a0a0a0" stroke-width="3"/>
+  <text class="mono title" x="125" y="290">MERCHANT STOREFRONT ORIGIN · https://&lt;merchant-domain&gt;</text>
+  <text class="mono small" x="125" y="328">first-party state and trusted presentation</text>
+
+  <!-- Capabilities -->
+  <g transform="translate(125 375)">
+    <rect width="300" height="62" fill="#070707" stroke="#555" stroke-width="2"/>
+    <text class="mono body" x="25" y="40">cookie jar</text>
+    <rect x="325" width="300" height="62" fill="#070707" stroke="#555" stroke-width="2"/>
+    <text class="mono body" x="350" y="40">/cart.js</text>
+    <rect x="650" width="300" height="62" fill="#070707" stroke="#555" stroke-width="2"/>
+    <text class="mono body" x="675" y="40">page DOM</text>
+    <rect x="975" width="420" height="62" fill="#070707" stroke="#555" stroke-width="2"/>
+    <text class="mono body" x="1000" y="40">trusted-domain UI</text>
+  </g>
+
+  <!-- App proxy route inside the origin -->
+  <rect x="250" y="505" width="1700" height="155" fill="#070707" stroke="#f97316" stroke-width="3" stroke-dasharray="12 10"/>
+  <text class="mono accent" x="300" y="555">/apps/pdf-viewer-real3d-flipbook/flipbook</text>
+  <text class="mono body" x="300" y="598">app-owned content, served by design under the shop's domain</text>
+  <text class="mono small" x="300" y="635">when the route executes script, the browser grants the authority of the outer box</text>
+
+  <!-- Platform statement -->
+  <path d="M125 815V975" stroke="#555" stroke-width="3"/>
+  <text class="mono quote" x="165" y="850">“App proxy routes serve app owned content under the shop's domain by design,</text>
+  <text class="mono quote" x="165" y="890">so both the code path you documented and the fix for it sit with the app developer.”</text>
+  <text class="mono small" x="165" y="935">Shopify triage · report #3896197 · closed Informative</text>
+
+  <text class="mono micro" x="1690" y="1015">SALADIN.SU · CASE FILE 08</text>
+</svg>

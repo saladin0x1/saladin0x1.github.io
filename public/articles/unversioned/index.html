@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>Unversioned: A Case File | saladin.su</title>
+  <meta name="description" content="Public technical record for CVE-2026-79361 and MITRE's Reserved but Public process: vendor-confirmed DOM XSS in the unversioned Real3D Flipbook Shopify app.">
+  <meta name="author" content="Salah-Eddine Elouali">
+  <link rel="canonical" href="https://saladin.su/articles/unversioned/">
+  <link rel="alternate" type="application/rss+xml" title="saladin.su case files" href="https://saladin.su/feed.xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="saladin.su">
+  <meta property="og:url" content="https://saladin.su/articles/unversioned/">
+  <meta property="og:title" content="Unversioned: A Case File">
+  <meta property="og:description" content="A vendor-confirmed public record for MITRE's Reserved but Public process: DOM XSS in an unversioned Shopify app.">
+  <meta property="og:image" content="https://saladin.su/articles/unversioned/og.png">
+  <meta property="og:image:secure_url" content="https://saladin.su/articles/unversioned/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Unversioned, case file card: title, one-line summary and CVE tag on a black grid">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unversioned: A Case File">
+  <meta name="twitter:description" content="A vendor-confirmed public record for MITRE's Reserved but Public process: DOM XSS in an unversioned Shopify app.">
+  <meta name="twitter:image" content="https://saladin.su/articles/unversioned/og.png">
+  <link rel="preload" href="/fonts/space-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  (function(){
+    var boot=function(){ posthog.init('phc_wsYCAzHQBnBMUgHhE3LRDva4bZd11F5nFrwJDp6o51L',{api_host:'https://eu.i.posthog.com'}); };
+    if('requestIdleCallback' in window){ requestIdleCallback(boot,{timeout:3000}); } else { window.addEventListener('load',boot); }
+  })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Unversioned: A Case File",
+    "description": "Public technical record for CVE-2026-79361 and MITRE's Reserved but Public process: vendor-confirmed DOM XSS in the unversioned Real3D Flipbook Shopify app.",
+    "image": "https://saladin.su/articles/unversioned/og.png",
+    "datePublished": "2026-12-04",
+    "dateModified": "2026-12-04",
+    "author": {
+      "@type": "Person",
+      "name": "Salah-Eddine Elouali",
+      "url": "https://saladin.su/",
+      "sameAs": ["https://github.com/saladin0x1", "https://hackerone.com/saladin0x1"]
+    },
+    "mainEntityOfPage": "https://saladin.su/articles/unversioned/",
+    "publisher": { "@type": "Person", "name": "Salah-Eddine Elouali", "url": "https://saladin.su/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "saladin.su", "item": "https://saladin.su/"}, {"@type": "ListItem", "position": 2, "name": "Case files", "item": "https://saladin.su/articles/"}, {"@type": "ListItem", "position": 3, "name": "Unversioned: A Case File", "item": "https://saladin.su/articles/unversioned/"}]}
+  </script>
+  <style>
+    @font-face {
+      font-family: 'Space Mono';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('/fonts/space-mono-latin-400.woff2') format('woff2');
+    }
+
+    * { box-sizing: border-box; }
+    html { background: #000; }
+
+    body {
+      margin: 0;
+      background: #000;
+      color: #c9c9c9;
+      font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      background: url('/noise.png') repeat;
+      opacity: 0.035;
+    }
+
+    a { color: #9a9a9a; text-decoration-color: #3a3a3a; text-underline-offset: 5px; transition: color .2s ease, text-decoration-color .2s ease; }
+    a:hover, a:focus-visible { color: #fff; text-decoration-color: #9a9a9a; outline: none; }
+
+    .back { position: fixed; top: 26px; left: clamp(20px, 5vw, 56px); z-index: 10; font-size: 12px; letter-spacing: .1em; color: #666; }
+    .back a { color: inherit; text-decoration: none; }
+    .back a:hover, .back a:focus-visible { color: #d8d8d8; outline: none; }
+
+    article { max-width: 76ch; margin: 0 auto; padding: clamp(90px, 14vh, 150px) clamp(22px, 6vw, 40px) 90px; }
+
+    .eyebrow { margin: 0 0 26px; color: #666; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+
+    h1 { margin: 0; color: #e6e6e6; font-size: clamp(40px, 7vw, 68px); font-weight: 400; letter-spacing: -.055em; line-height: .98; }
+
+    .dek { margin: 24px 0 0; max-width: 59ch; color: #8f8f8f; font-size: 15px; line-height: 1.7; }
+
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 34px 0 0; padding: 18px 0; border-top: 1px solid rgba(255,255,255,.09); border-bottom: 1px solid rgba(255,255,255,.09); color: #6f6f6f; font-size: 11.5px; letter-spacing: .06em; }
+
+    .status-card { position: relative; margin: 44px 0 0; padding: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,.13); background: #050505; }
+    .status-card::after { content: 'RESERVED'; position: absolute; right: -31px; top: 27px; padding: 5px 36px; border: 1px solid #494949; color: #777; font-size: 9px; letter-spacing: .2em; transform: rotate(36deg); }
+    .status-label { color: #5f5f5f; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; }
+    .status-value { margin-top: 4px; color: #d4d4d4; font-size: clamp(21px, 4vw, 31px); line-height: 1.25; }
+    .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 22px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.09); }
+    .status-grid div { padding: 14px; background: #050505; }
+    .status-grid span { display: block; color: #5f5f5f; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .status-grid strong { display: block; margin-top: 5px; color: #aaa; font-size: 12px; font-weight: 400; }
+
+    .tldr { margin: 26px 0 0; padding: 22px 24px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.015); }
+    .tldr h2 { margin: 0 0 14px; color: #8a8a8a; font-size: 11px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; }
+    .tldr ul { margin: 0; padding: 0; list-style: none; }
+    .tldr li { position: relative; padding: 5px 0 5px 20px; color: #a8a8a8; font-size: 13.5px; line-height: 1.65; }
+    .tldr li::before { content: '·'; position: absolute; left: 4px; color: #555; }
+
+    h2 { margin: 72px 0 0; color: #dcdcdc; font-size: 21px; font-weight: 400; letter-spacing: -.02em; }
+    h2 .no { color: #4a4a4a; margin-right: 14px; }
+    h3 { margin: 46px 0 0; color: #c4c4c4; font-size: 16px; font-weight: 400; }
+    p { margin: 20px 0 0; }
+    code { font-family: inherit; color: #d0d0d0; font-size: .92em; }
+
+    blockquote { margin: 30px 0 0; padding: 2px 0 2px 20px; border-left: 2px solid rgba(255,255,255,.2); color: #8d8d8d; overflow-wrap: anywhere; }
+
+    pre { margin: 26px 0 0; padding: 18px 20px; overflow-x: auto; border: 1px solid rgba(255,255,255,.08); border-left: 2px solid rgba(255,255,255,.22); background: #070707; font-size: 12.5px; line-height: 1.65; color: #b5b5b5; }
+
+    .flow { margin: 26px 0 0; padding: 18px 20px; border: 1px dashed rgba(255,255,255,.14); color: #a0a0a0; font-size: 12.5px; line-height: 2; white-space: pre; overflow-x: auto; }
+
+    .aside { margin: 30px 0 0; padding: 22px 24px; border: 1px dashed rgba(255,255,255,.15); color: #969696; font-size: 13px; }
+    .aside strong { color: #ccc; font-weight: 400; }
+
+    table { width: 100%; margin: 26px 0 0; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; color: #7a7a7a; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; font-size: 10.5px; padding: 10px 12px 10px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+    td { padding: 11px 12px 11px 0; border-bottom: 1px solid rgba(255,255,255,.06); color: #a3a3a3; vertical-align: top; }
+    td:first-child { width: 22%; color: #7d7d7d; white-space: nowrap; }
+
+    ul.plain { margin: 20px 0 0; padding: 0; list-style: none; }
+    ul.plain li { position: relative; padding: 4px 0 4px 20px; color: #a3a3a3; }
+    ul.plain li::before { content: '·'; position: absolute; left: 4px; color: #555; }
+
+    .closing { margin: 72px 0 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.09); color: #8d8d8d; }
+    .closing em { color: #d5d5d5; font-style: normal; }
+
+    .disclosure { margin-top: 34px; color: #606060; font-size: 11px; line-height: 1.7; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 56px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(255,255,255,.09); font-size: 12px; letter-spacing: .04em; }
+
+    .move { margin: 44px 0 0; }
+    .move img { display: block; width: 100%; height: auto; margin: 0 auto; background: #0b0c0e; border: 1px solid rgba(255,255,255,.06); }
+    .move figcaption { margin-top: 12px; color: #6f6f6f; font-size: 11.5px; line-height: 1.6; letter-spacing: .02em; text-align: center; }
+    .move figcaption .fig { color: #66635e; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; margin-right: 4px; }
+    .move a { position: relative; display: block; cursor: zoom-in; }
+    .move a::after { content: 'zoom'; position: absolute; top: 8px; right: 8px; padding: 2px 7px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.65); color: #8a8a8a; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; opacity: 0; transition: opacity .2s ease; }
+    .move a:hover::after, .move a:focus-visible::after { opacity: 1; }
+
+    .zoom { position: fixed; inset: 0; z-index: 50; display: none; overflow: hidden; background: #000; touch-action: none; cursor: grab; }
+    .zoom.open { display: block; }
+    .zoom.drag { cursor: grabbing; }
+    .zoom img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
+    .zoom .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 51; display: flex; align-items: center; gap: 16px; padding: 14px clamp(16px, 4vw, 32px); background: linear-gradient(#000 60%, rgba(0,0,0,0)); color: #8a8a8a; font-size: 11px; letter-spacing: .1em; }
+    .zoom .cap { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .zoom button { background: #000; border: 1px solid rgba(255,255,255,.18); color: #c9c9c9; font: inherit; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 5px 11px; cursor: pointer; }
+    .zoom button:hover, .zoom button:focus-visible { color: #fff; border-color: rgba(255,255,255,.45); outline: none; }
+    .zoom .ctl { display: flex; gap: 6px; flex-shrink: 0; }
+    .zoom .hint { position: fixed; left: 0; right: 0; bottom: 14px; z-index: 51; text-align: center; color: #555; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; pointer-events: none; padding: 0 16px; }
+
+    @media (max-width: 600px) {
+      body { font-size: 14px; }
+      .status-grid { grid-template-columns: 1fr; }
+      table { font-size: 12px; }
+      td:first-child { width: auto; white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="back" aria-label="Breadcrumb"><a href="/">&larr; saladin.su</a> / <a href="/articles/">case files</a></nav>
+  <article>
+    <p class="eyebrow">Security Research · Case File · CVE-2026-79361</p>
+    <h1>Unversioned</h1>
+    <p class="dek">A Shopify app served a PDF viewer on the merchant's own domain, and the viewer answered messages from anyone on the internet. Between a message and script execution stood one guard: a file extension. This is the story of a one-click DOM XSS, a fix deployed in fourteen days, and a CVE request that initially failed because the product had no version number.</p>
+    <div class="meta">
+      <span>Salah-Eddine Elouali</span>
+      <span>December 4, 2026</span>
+      <span>~10 min read</span>
+    </div>
+
+    <section class="status-card" aria-label="Case status summary">
+      <div class="status-label">Case status</div>
+      <div class="status-value">Vendor-confirmed · Fixed · CVE assigned</div>
+      <div class="status-grid">
+        <div><span>Classification</span><strong>DOM XSS · CWE-79</strong></div>
+        <div><span>Root cause</span><strong>Origin validation failure</strong></div>
+        <div><span>Fix deployed</span><strong>2026-07-29</strong></div>
+        <div><span>Affected</span><strong>Deployments before the fix</strong></div>
+        <div><span>Assigning CNA</span><strong>MITRE CNA-LR · scr2080759</strong></div>
+        <div><span>CVSS</span><strong>None assigned</strong></div>
+      </div>
+    </section>
+
+    <div class="aside"><strong>Purpose of publication:</strong> the sole purpose of this article is to give MITRE and the CVE Program's Reserved but Public (RBP) process a clear, citable public record for CVE-2026-79361. It states the vendor-confirmed product, affected boundary, fix date, technical mechanism, impact, and remaining embed-snippet exception. It is not an exploitation guide or an attempt to assign a severity score.</div>
+
+    <div class="tldr">
+      <h2>The short version</h2>
+      <ul>
+        <li>Real3D Flipbook, a Shopify app by creativeinteractivemedia, serves a PDF viewer through an app-proxy route on the merchant storefront origin</li>
+        <li>The viewer's <code>window</code> message listener validates neither <code>event.origin</code> nor <code>event.source</code></li>
+        <li>The <code>print</code>, <code>download</code>, and <code>openUrl</code> paths take a URL from the message and assign it to the <code>src</code> of a dynamically created, unsandboxed iframe</li>
+        <li>The only guard is a <code>.pdf</code> suffix test. A <code>javascript:</code> URI ending in <code>//.pdf</code> satisfies the string check while the JavaScript parser treats the suffix as a comment</li>
+        <li>One click opens the route as a top-level popup. Eligible SameSite=Lax cookies attach, and the injected script runs on the merchant origin with the victim's storefront state</li>
+        <li>Reported on 2026-07-15, acknowledged by the vendor, fixed on 2026-07-29</li>
+        <li>CVE-2026-79361 was assigned by MITRE CNA-LR under request scr2080759. The record remained RESERVED at cve.org on 2026-12-04</li>
+        <li>The app is unversioned, continuously deployed SaaS. The affected and fixed boundary is a deployment date plus a code-level marker</li>
+      </ul>
+    </div>
+
+    <h2><span class="no">01</span>The route</h2>
+    <p>Shopify app proxies let an app serve its own content under a merchant's domain, usually below <code>/apps/&lt;handle&gt;/</code>. To the customer, the page remains part of the storefront. To the browser, it has the storefront's origin authority. Third-party code, first-party paint.</p>
+    <p>Real3D Flipbook exposes its viewer at:</p>
+    <pre><code>https://&lt;merchant-domain&gt;/apps/pdf-viewer-real3d-flipbook/flipbook</code></pre>
+    <p>The viewer uses window messaging for actions such as print, download, and open. The following excerpt shows the <code>print</code> path as it was served before the fix:</p>
+    <pre><code>window.addEventListener("message", function(e){
+  if(!e.data || !e.data.type) return;
+  if(e.data.type === "print"){
+    p = e.data.url;
+    if(!p) return;
+    if(p.split(".").pop().toLowerCase().split("?")[0] === "pdf"){
+      var pf = document.createElement("iframe");
+      pf.style.display = "none";
+      pf.src = p;
+      document.body.appendChild(pf);
+    }
+  }
+});</code></pre>
+    <p>The listener never asks who sent the message. There is no <code>event.origin</code> check, no <code>event.source</code> check, no URL parser, and no <code>sandbox</code> attribute on the iframe. The sibling action paths use the same direct message-URL-to-iframe pattern.</p>
+
+    <figure class="move">
+      <a href="fig-01-delivery.svg"><img src="fig-01-delivery.svg" width="2200" height="1320" alt="Flow diagram of the one-click delivery chain from attacker page to top-level app-proxy popup, unchecked postMessage receiver, PDF suffix test, and unsandboxed iframe sink" loading="lazy" decoding="async"></a>
+      <figcaption><span class="fig">Fig. 1</span> The complete path. The browser crosses into the merchant origin by navigation; the listener then accepts a message from the attacker origin without validating sender or source.</figcaption>
+    </figure>
+
+    <p>I had written about <code>postMessage</code> before. In <a href="/articles/origin-of-evil/">Origin of Evil</a>, the receiver contained an origin check that was one character wrong. Here there was no check to fail. The trust model was simply anyone who could obtain a <code>WindowProxy</code>.</p>
+
+    <h2><span class="no">02</span>One suffix</h2>
+    <p>One expression stood between the message and <code>iframe.src</code>:</p>
+    <pre><code>p.split(".").pop().toLowerCase().split("?")[0] === "pdf"</code></pre>
+    <p>The code splits the string on dots, takes the final segment, removes anything after a question mark, and compares the result to <code>pdf</code>. It checks neither the URL scheme nor the host. It does not even establish that the value is a URL.</p>
+    <p>A file extension describes the tail of a name. Browser navigation is governed by the URL scheme at its head. The guard and the sink are reasoning about different properties of the same string.</p>
+    <p>The bypass follows directly. A <code>javascript:</code> URI can end in <code>//.pdf</code>. The suffix test sees <code>pdf</code>. The JavaScript parser sees <code>//</code> and treats the remaining characters as a comment.</p>
+
+    <figure class="move">
+      <a href="fig-02-two-readers.svg"><img src="fig-02-two-readers.svg" width="2200" height="1120" alt="Two-lane diagram showing the same conceptual javascript URI interpreted by the JavaScript parser and by the application's PDF suffix check" loading="lazy" decoding="async"></a>
+      <figcaption><span class="fig">Fig. 2</span> One string, two correct readers. The suffix check approves the tail; the JavaScript parser comments it out. The illustration is conceptual and contains no executable payload.</figcaption>
+    </figure>
+
+    <p>No encoding trick or parser bug is required. A suffix was asked to enforce a scheme policy, and it could not.</p>
+    <div class="aside"><strong>Scope of this write-up:</strong> this is a defensive case study. It explains the mechanism required to understand and prevent the flaw, but does not reproduce a weaponized payload or identify affected storefronts.</div>
+    <p>The outcome is CWE-79, cross-site scripting. The message receiver's missing sender validation is also an origin-validation failure: it never establishes who is requesting the privileged action.</p>
+
+    <h2><span class="no">03</span>One click</h2>
+    <p>An attacker page opens the app-proxy route as a top-level popup and retains a <code>WindowProxy</code>. The same-origin policy prevents the attacker page from reading the popup, but it does not prevent <code>postMessage</code>. The attacker can send the message; the vulnerable receiver decides to trust it.</p>
+    <p>Because the popup is a top-level navigation, eligible <code>SameSite=Lax</code> cookies attach to the request. The viewer creates the hidden iframe, assigns the supplied URL, and appends it to the page. Script then executes on the merchant storefront origin with the victim's storefront state.</p>
+
+    <figure class="move">
+      <a href="fig-06-periscope.svg"><img src="fig-06-periscope.svg" width="2200" height="1200" alt="Hand-built technical drawing of a submarine representing the attacker page, with a periscope representing the WindowProxy and postMessage channel into an app-proxy popup on the merchant origin" loading="lazy" decoding="async"></a>
+      <figcaption><span class="fig">Fig. 3</span> A metaphor, not a protocol diagram. The attacker page remains on its own origin and cannot read the popup. It retains a WindowProxy, sends one message, and relies on the receiver to perform the dangerous action.</figcaption>
+    </figure>
+
+    <p>Once script runs, the demonstrated authority is ordinary same-origin JavaScript:</p>
+    <ul class="plain">
+      <li>read JavaScript-accessible, non-HttpOnly cookies</li>
+      <li>make authenticated requests to storefront endpoints such as <code>/cart.js</code></li>
+      <li>read and mutate the victim's cart through normal storefront APIs</li>
+      <li>rewrite the DOM and present content under the merchant's trusted domain</li>
+    </ul>
+    <p>The boundaries matter. HttpOnly cookies do not appear in <code>document.cookie</code>, and I do not claim them. No CVSS score has been assigned, and I do not invent one. The victim does not paste code or open developer tools, so this is not self-XSS.</p>
+    <p>The route also lacked the usual defense-in-depth layers observed in the report: Content-Security-Policy, X-Frame-Options, a <code>frame-ancestors</code> policy, Cross-Origin-Opener-Policy, and sandboxing on the dynamically created iframe. Those omissions are not the root cause. The unchecked receiver and executable URL sink are.</p>
+
+    <h2><span class="no">04</span>No front door</h2>
+    <p>Finding the bug took less time than finding a security contact.</p>
+    <p>Passive recon showed the same app-proxy route on multiple public storefronts. Their names remain redacted. I could not identify a security-specific contact for the app developer: no <code>security.txt</code>, disclosure page, or published security address across the properties I checked.</p>
+    <p>On 2026-07-15 I reported the issue to creativeinteractivemedia with the full technical writeup attached. The acknowledgement was brief:</p>
+    <blockquote>"Thanks for reporting the issue. It will be fixed ASAP."</blockquote>
+    <p>The useful part of that answer is not its warmth. It is that the vendor accepted the report, committed to remediation, and then deployed the fix.</p>
+
+    <h2><span class="no">05</span>Schrödinger's scope</h2>
+    <p>The report also went to Shopify because the vulnerable route executed with merchant-storefront origin authority and I had initially been unable to identify a reliable security channel for the developer. The escalation note said exactly that.</p>
+    <p>Shopify's HackerOne program received report #3896197 on 2026-07-28. It closed the report as Informative that afternoon, citing the third-party application policy:</p>
+    <blockquote>"Vulnerabilities found in Shopify third party apps should be reported to the responsible developer. All Shopify developed applications are in scope for this program... Shopify will not pay a bounty for vulnerabilities in third party apps and the report will be closed as 'Informative'."</blockquote>
+
+    <figure class="move">
+      <a href="fig-04-scope.svg"><img src="fig-04-scope.svg" width="2200" height="1080" alt="Diagram showing the Real3D Flipbook app-proxy route inside the merchant storefront origin alongside cookies, cart endpoints, DOM control, and Shopify's third-party application scope statement" loading="lazy" decoding="async"></a>
+      <figcaption><span class="fig">Fig. 4</span> The policy and the architecture use different ownership boundaries. The route is app-owned content, but the browser executes it inside the merchant's origin authority.</figcaption>
+    </figure>
+
+    <p>The policy logic is internally consistent: the code belongs to a third-party app, so the app developer owns the fix. The architecture creates the tension. App-proxy content is deliberately presented under the merchant domain, so failures in that content inherit first-party consequences.</p>
+    <p>The platform report closed in under five hours. The vendor deployed the fix on 2026-07-29, fourteen days after the original report and one day after the platform submission. This sequence does not establish causality. It does show that direct vendor engagement moved faster than platform routing in this case.</p>
+
+    <h2><span class="no">06</span>The fix, and its long tail</h2>
+    <p>The deployed fix closes the executable-scheme path. Every candidate URL now passes through a sanitizer, named <code>su()</code> in the served bundle, which calls <code>new URL()</code> and accepts only <code>http:</code> and <code>https:</code> before any assignment to <code>iframe.src</code>.</p>
+
+    <figure class="move">
+      <a href="fig-03-guard.svg"><img src="fig-03-guard.svg" width="2200" height="1120" alt="Side-by-side diagram comparing the vulnerable PDF suffix test with the fixed new URL parser and HTTP or HTTPS scheme allow-list" loading="lazy" decoding="async"></a>
+      <figcaption><span class="fig">Fig. 5</span> Before the fix, the code sniffed a filename suffix. After the fix, it parses the URL and rejects executable schemes before the sink.</figcaption>
+    </figure>
+
+    <p>The broader remediation recommendations remain useful: validate <code>event.origin</code> and <code>event.source</code>; allow-list the required schemes and hosts; reject <code>javascript:</code>, <code>data:</code>, <code>file:</code>, and other unexpected schemes; sandbox script-created iframes where possible; and deploy restrictive browser policies as defense in depth.</p>
+    <p>One deployment detail matters. The fix covers the theme-extension and direct-link delivery paths. Embed snippets already pasted into merchant storefronts retain the older copy until the merchant copies the snippet again. The vendor is prompting affected merchants in-app. The code was fixed at deployment time; those installations are fixed at re-copy time.</p>
+    <p>The vendor also said it was preparing a public changelog and security page that would credit the report to <em>saladin0x1</em>. At the time of writing, the citable public record is the CVE entry and this case file.</p>
+
+    <h2><span class="no">07</span>Version, please</h2>
+    <p>The security outcome was already complete: the vendor had deployed the fix. What remained was publication.</p>
+    <p>CVE-2026-79361 was assigned but still RESERVED. This article exists as the public technical reference for the CVE Program's Reserved but Public process. It gives MITRE a stable source for the product name, the unversioned affected boundary, the fix date, the mechanism, the demonstrated impact, and the embed-snippet exception.</p>
+    <p>I filed with MITRE CNA-LR under request scr2080759. The first request was rejected:</p>
+    <blockquote>"This request cannot receive a CVE ID assignment as it did not include a proper version. Please reference the following link for more information: https://www.cve.org/ResourcesSupport/AllResources/CNARules#section_5-1_Required_CVE_Record_Content"</blockquote>
+    <p>The app exposed no version string in the listing, the storefront pages, or the viewer CDN. It is continuously deployed SaaS. Releases are deployment events, not numbered artifacts.</p>
+    <p>I returned to the vendor with three possibilities: identify a Partner Dashboard version, identify an internal build number, or confirm that the product is genuinely unversioned. The reply supplied the boundary MITRE needed:</p>
+    <blockquote>"C) The app does not use version numbers; it is continuously deployed. The fix was deployed on 2026-07-29."</blockquote>
+    <p><em>Unversioned</em> is an accepted product status in the CNA rules. The affected range can be pinned without inventing a version number: deployments before 2026-07-29 contain the old listener and direct iframe assignment; deployments after the fix contain the URL sanitizer.</p>
+    <p>MITRE CNA-LR assigned CVE-2026-79361 after September. On 2026-12-04 the record remained RESERVED at cve.org, awaiting publication. The draft description reads:</p>
+    <blockquote>"** RESERVED ** The Real3D Flipbook Shopify app pre-2026-07-29 is vulnerable to Cross Site Scripting (XSS). The PDF viewer registers a window "message" event listener with no validation of event.origin or event.source. Messages of the form {type:"print", url:&lt;string&gt;} have their url value assigned directly to the src of a dynamically created, unsandboxed iframe. This allows an attacker to execute arbitrary JavaScript in the security origin of any merchant storefront running the app, via a single click that opens the vulnerable route as a popup. Because the popup is a top-level navigation, the victim's session cookies attach, allowing the injected script to read non-HttpOnly cookies and make authenticated requests to storefront endpoints such as /cart.js."</blockquote>
+
+    <h2><span class="no">08</span>The file</h2>
+    <table aria-label="Disclosure timeline">
+      <thead><tr><th>Date</th><th>Event</th></tr></thead>
+      <tbody>
+        <tr><td>2026-07-15</td><td>Reported to the vendor with the technical writeup</td></tr>
+        <tr><td>After report</td><td>Vendor acknowledged the issue and committed to fixing it</td></tr>
+        <tr><td>2026-07-28</td><td>Submitted to Shopify's HackerOne program as report #3896197; closed Informative the same day</td></tr>
+        <tr><td>2026-07-29</td><td>Fix deployed on the theme-extension and direct-link paths</td></tr>
+        <tr><td>Post-2026-09</td><td>CVE-2026-79361 assigned by MITRE CNA-LR under request scr2080759</td></tr>
+        <tr><td>2026-12-04</td><td>Record still RESERVED at cve.org</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="move">
+      <a href="fig-05-clocks.svg"><img src="fig-05-clocks.svg" width="2200" height="940" alt="Timeline comparing the exact fourteen-day vendor fix with the longer CVE process, whose exact assignment date is only known to be after September" loading="lazy" decoding="async"></a>
+      <figcaption><span class="fig">Fig. 6</span> The fix clock is exact: fourteen days. The record clock is bounded rather than guessed; the correspondence dates assignment only as after September.</figcaption>
+    </figure>
+
+    <p>The code moved faster than the record. That is normal. The part worth preserving is how the version problem was solved: no invented release number, only a vendor-confirmed deployment date and a code-level marker.</p>
+
+    <h2><span class="no">09</span>What I keep</h2>
+    <p>The fix protects users. The public record lets MITRE, downstream databases, merchants, and future researchers verify exactly what was fixed and where the affected boundary sits. For this article, that record is the sole purpose.</p>
+    <ul class="plain">
+      <li>A file extension is not a trust decision. Schemes and origins are parsed structures; suffixes are not</li>
+      <li>A message listener without sender validation is a public interface, whether or not the developer intended to publish one</li>
+      <li>A security contact is part of the attack surface. Without one, researchers become couriers between platforms, merchants, and developers</li>
+      <li>"No version" does not mean "no record." Unversioned SaaS can use a deployment date and code marker as the affected boundary</li>
+      <li>Direct vendor engagement outpaced platform routing in this case. That is an observation about this timeline, not a universal rule</li>
+      <li>Copied embed snippets create a remediation tail. The application may be fixed while old merchant copies remain vulnerable</li>
+    </ul>
+
+    <p class="closing"><em>Unversioned.</em> The app had no release number to carry the boundary, so the deployment date and the code did. The fix protected the storefronts. This file makes the reserved record public and unambiguous.</p>
+    <p class="disclosure">Disclosure note: this is a defensive case study. It contains no weaponized payload and identifies no affected storefront. Vendor and platform correspondence is quoted from the disclosure record. The authoritative public identifier is CVE-2026-79361, which remained RESERVED at cve.org on 2026-12-04.</p>
+
+    <nav class="links" aria-label="References">
+      <a href="/articles/can-ma-indar-alerts-be-faked/">Previous case file: MA-INDAR</a>
+      <a href="https://www.cve.org/CVERecord?id=CVE-2026-79361">CVE-2026-79361</a>
+      <a href="https://github.com/CVEProject/cve-documents/blob/master/Reserved_but_Public_Policy.md">CVE RBP policy</a>
+      <a href="https://apps.shopify.com/pdf-viewer-real3d-flipbook">App listing</a>
+      <a href="https://real3dflipbook.com">Vendor</a>
+      <a href="https://hackerone.com/saladin0x1">HackerOne</a>
+      <a href="/">saladin.su</a>
+      <a href="/articles/">All case files</a>
+    </nav>
+
+  </article>
+
+  <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Zoomed figure">
+    <div class="bar"><span class="cap"></span><span class="ctl">
+      <button type="button" data-z="out" aria-label="Zoom out">&minus;</button>
+      <button type="button" data-z="fit">Fit</button>
+      <button type="button" data-z="in" aria-label="Zoom in">+</button>
+      <button type="button" data-z="close">Close</button>
+    </span></div>
+    <img alt="">
+    <div class="hint">scroll or pinch to zoom &middot; drag to pan &middot; double-click to toggle &middot; esc to close</div>
+  </div>
+  <script>
+  (function () {
+    var box = document.getElementById('zoom'), img = box.querySelector('img'), cap = box.querySelector('.cap');
+    var s = 1, x = 0, y = 0, fit = 1, ptrs = new Map(), pinch = null, start = null, opener = null;
+    function apply() { img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + s + ')'; }
+    function fitView() {
+      if (!img.naturalWidth) return;
+      var w = innerWidth, h = innerHeight, pad = 28, top = 54, bottom = 40;
+      fit = Math.min((w - pad * 2) / img.naturalWidth, (h - top - bottom) / img.naturalHeight, 1);
+      s = fit; x = (w - img.naturalWidth * s) / 2; y = top + (h - top - bottom - img.naturalHeight * s) / 2; apply();
+    }
+    function zoomAt(f, cx, cy) {
+      var ns = Math.min(Math.max(s * f, fit), Math.max(2, fit * 4));
+      x = cx - (cx - x) * (ns / s); y = cy - (cy - y) * (ns / s); s = ns; apply();
+    }
+    function open(src, text, from) {
+      opener = from; cap.textContent = text || '';
+      img.onload = fitView; img.src = src;
+      box.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+      box.querySelector('[data-z=close]').focus();
+      if (img.complete && img.naturalWidth) fitView();
+    }
+    function close() {
+      box.classList.remove('open', 'drag'); document.documentElement.style.overflow = '';
+      img.removeAttribute('src'); ptrs.clear(); pinch = null;
+      if (opener) opener.focus();
+    }
+    document.querySelectorAll('figure.move a').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var c = a.parentNode.querySelector('figcaption');
+        open(a.getAttribute('href'), c ? c.textContent : '', a);
+      });
+    });
+    box.addEventListener('wheel', function (e) { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+    box.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button')) return;
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      try { box.setPointerCapture(e.pointerId); } catch (err) { /* optional */ }
+      if (ptrs.size === 1) start = { x: e.clientX, y: e.clientY, t: e.target };
+      if (ptrs.size === 2) { var p = Array.from(ptrs.values()); pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
+      box.classList.add('drag');
+    });
+    box.addEventListener('pointermove', function (e) {
+      if (!ptrs.has(e.pointerId)) return;
+      var prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (ptrs.size === 2) {
+        var p = Array.from(ptrs.values()), d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+        if (pinch) zoomAt(d / pinch, (p[0].x + p[1].x) / 2, (p[0].y + p[1].y) / 2);
+        pinch = d;
+      } else { x += e.clientX - prev.x; y += e.clientY - prev.y; apply(); }
+    });
+    function up(e) {
+      if (!ptrs.has(e.pointerId)) return;
+      ptrs.delete(e.pointerId);
+      if (ptrs.size < 2) pinch = null;
+      if (!ptrs.size) {
+        box.classList.remove('drag');
+        if (start && start.t === box && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 4) close();
+        start = null;
+      }
+    }
+    box.addEventListener('pointerup', up);
+    box.addEventListener('pointercancel', up);
+    box.addEventListener('dblclick', function (e) { if (s > fit * 1.05) fitView(); else zoomAt(2.5, e.clientX, e.clientY); });
+    box.querySelector('[data-z=in]').addEventListener('click', function () { zoomAt(1.4, innerWidth / 2, innerHeight / 2); });
+    box.querySelector('[data-z=out]').addEventListener('click', function () { zoomAt(1 / 1.4, innerWidth / 2, innerHeight / 2); });
+    box.querySelector('[data-z=fit]').addEventListener('click', fitView);
+    box.querySelector('[data-z=close]').addEventListener('click', close);
+    addEventListener('keydown', function (e) {
+      if (!box.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === '+' || e.key === '=') zoomAt(1.4, innerWidth / 2, innerHeight / 2);
+      else if (e.key === '-') zoomAt(1 / 1.4, innerWidth / 2, innerHeight / 2);
+      else if (e.key === '0') fitView();
+    });
+    addEventListener('resize', function () { if (box.classList.contains('open')) fitView(); });
+  })();
+  </script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3172d3151b5647eda6e971e2b390e66c"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+</body>
+</html>

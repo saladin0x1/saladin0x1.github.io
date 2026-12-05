@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1120" viewBox="0 0 2200 1120" role="img" aria-labelledby="title desc">
+  <title id="title">The URL guard before and after the fix</title>
+  <desc id="desc">A side-by-side comparison of the vulnerable string suffix test and the fixed URL parser with an HTTP and HTTPS scheme allow-list.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#151515" stroke-width="1"/>
+      <path d="M0 20H40M20 0V40" fill="none" stroke="#0d0d0d" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#777"/>
+    </marker>
+    <style><![CDATA[
+      @font-face { font-family: 'Space Mono'; src: url('/fonts/space-mono-latin-400.woff2') format('woff2'); font-weight: 400; }
+      .mono { font-family: 'Space Mono', ui-monospace, monospace; font-weight: 400; }
+      .eyebrow { fill: #666; font-size: 24px; letter-spacing: 7px; }
+      .heading { fill: #ececec; font-size: 54px; letter-spacing: -2px; }
+      .panelTitle { fill: #a0a0a0; font-size: 22px; letter-spacing: 4px; }
+      .panelTitleGood { fill: #76c68a; font-size: 22px; letter-spacing: 4px; }
+      .nodeTitle { fill: #d0d0d0; font-size: 23px; }
+      .nodeBody { fill: #858585; font-size: 19px; }
+      .verdictBad { fill: #e56a6f; font-size: 21px; }
+      .verdictGood { fill: #76c68a; font-size: 21px; }
+      .micro { fill: #646464; font-size: 17px; letter-spacing: 2px; }
+    ]]></style>
+  </defs>
+
+  <rect width="2200" height="1120" fill="#000"/>
+  <rect width="2200" height="1120" fill="url(#grid)"/>
+  <rect x="28" y="28" width="2144" height="1064" fill="none" stroke="#292929" stroke-width="2"/>
+
+  <text class="mono eyebrow" x="80" y="92">EXHIBIT 03 · THE FIX</text>
+  <text class="mono heading" x="80" y="170">The guard before and after 2026-07-29</text>
+
+  <!-- Vulnerable panel -->
+  <g transform="translate(80 230)">
+    <rect width="970" height="760" fill="#030303" stroke="#555" stroke-width="2"/>
+    <text class="mono panelTitle" x="40" y="58">AS SHIPPED · PRE-2026-07-29</text>
+
+    <rect x="90" y="105" width="790" height="84" fill="#070707" stroke="#666" stroke-width="2"/>
+    <text class="mono nodeTitle" x="120" y="142">MESSAGE URL</text>
+    <text class="mono nodeBody" x="120" y="172">untrusted string from event.data</text>
+    <path d="M485 189V246" stroke="#777" stroke-width="3" marker-end="url(#arrowGray)"/>
+
+    <rect x="90" y="260" width="790" height="105" fill="#070707" stroke="#777" stroke-width="2" stroke-dasharray="9 8"/>
+    <text class="mono nodeTitle" x="120" y="302">STRING ENDS IN ".pdf"?</text>
+    <text class="mono nodeBody" x="120" y="338">scheme, host, and sender remain unknown</text>
+    <path d="M485 365V422" stroke="#777" stroke-width="3" marker-end="url(#arrowGray)"/>
+
+    <rect x="90" y="436" width="790" height="105" fill="#090505" stroke="#b4565b" stroke-width="2"/>
+    <text class="mono nodeTitle" x="120" y="478">IFRAME.SRC</text>
+    <text class="mono nodeBody" x="120" y="514">dynamic · hidden · unsandboxed</text>
+
+    <text class="mono verdictBad" x="90" y="620">javascript: [script] // .pdf</text>
+    <text class="mono verdictBad" x="90" y="660">PASS ✓ · for the wrong reason</text>
+    <path d="M90 700H880" stroke="#333" stroke-width="2" stroke-dasharray="8 8"/>
+    <text class="mono nodeBody" x="90" y="730">the string is sniffed, never parsed</text>
+  </g>
+
+  <!-- Fixed panel -->
+  <g transform="translate(1150 230)">
+    <rect width="970" height="760" fill="#030303" stroke="#3e704a" stroke-width="2"/>
+    <text class="mono panelTitleGood" x="40" y="58">FIXED · DEPLOYED 2026-07-29</text>
+
+    <rect x="90" y="105" width="790" height="84" fill="#070707" stroke="#666" stroke-width="2"/>
+    <text class="mono nodeTitle" x="120" y="142">MESSAGE URL</text>
+    <text class="mono nodeBody" x="120" y="172">candidate string enters su()</text>
+    <path d="M485 189V246" stroke="#777" stroke-width="3" marker-end="url(#arrowGray)"/>
+
+    <rect x="90" y="260" width="790" height="105" fill="#070707" stroke="#777" stroke-width="2" stroke-dasharray="9 8"/>
+    <text class="mono nodeTitle" x="120" y="302">NEW URL(URL)</text>
+    <text class="mono nodeBody" x="120" y="338">parse the URL before using it</text>
+    <path d="M485 365V422" stroke="#777" stroke-width="3" marker-end="url(#arrowGray)"/>
+
+    <rect x="90" y="436" width="790" height="105" fill="#050905" stroke="#4a8a59" stroke-width="2"/>
+    <text class="mono nodeTitle" x="120" y="478">SCHEME IS HTTP: OR HTTPS:?</text>
+    <text class="mono nodeBody" x="120" y="514">only accepted URLs reach iframe.src</text>
+
+    <text class="mono verdictGood" x="90" y="620">javascript: → REJECTED ✕</text>
+    <text class="mono verdictGood" x="90" y="660">before any src assignment</text>
+    <path d="M90 700H880" stroke="#333" stroke-width="2" stroke-dasharray="8 8"/>
+    <text class="mono nodeBody" x="90" y="730">the URL is parsed, not sniffed</text>
+  </g>
+
+  <text class="mono micro" x="1690" y="1050">SALADIN.SU · CASE FILE 08</text>
+</svg>

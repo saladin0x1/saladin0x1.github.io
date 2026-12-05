@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1320" viewBox="0 0 2200 1320" role="img" aria-labelledby="title desc">
+  <title id="title">One-click delivery chain</title>
+  <desc id="desc">A technical flow diagram showing an attacker page opening the app-proxy route, sending an unchecked postMessage, passing the PDF suffix test, and reaching an unsandboxed iframe sink on the merchant origin.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#151515" stroke-width="1"/>
+      <path d="M0 20H40M20 0V40" fill="none" stroke="#0d0d0d" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#f97316"/>
+    </marker>
+    <style><![CDATA[
+      @font-face { font-family: 'Space Mono'; src: url('/fonts/space-mono-latin-400.woff2') format('woff2'); font-weight: 400; }
+      .mono { font-family: 'Space Mono', ui-monospace, monospace; font-weight: 400; }
+      .eyebrow { fill: #666; font-size: 24px; letter-spacing: 7px; }
+      .heading { fill: #ececec; font-size: 54px; letter-spacing: -2px; }
+      .boxTitle { fill: #dedede; font-size: 25px; }
+      .body { fill: #8e8e8e; font-size: 20px; }
+      .small { fill: #777; font-size: 18px; }
+      .miss { fill: #e56a6f; font-size: 19px; }
+      .good { fill: #76c68a; font-size: 19px; }
+      .accent { fill: #f0a463; font-size: 20px; }
+      .micro { fill: #646464; font-size: 17px; letter-spacing: 2px; }
+      .box { fill: #050505; stroke: #666; stroke-width: 2; }
+      .dash { fill: #050505; stroke: #777; stroke-width: 2; stroke-dasharray: 9 8; }
+      .hot { fill: #070707; stroke: #f97316; stroke-width: 3; }
+    ]]></style>
+  </defs>
+
+  <rect width="2200" height="1320" fill="#000"/>
+  <rect width="2200" height="1320" fill="url(#grid)"/>
+  <rect x="28" y="28" width="2144" height="1264" fill="none" stroke="#292929" stroke-width="2"/>
+
+  <text class="mono eyebrow" x="80" y="92">EXHIBIT 01 · DELIVERY CHAIN</text>
+  <text class="mono heading" x="80" y="170">One click, one message, no questions asked</text>
+
+  <!-- Main vertical path -->
+  <g>
+    <rect class="dash" x="310" y="230" width="1580" height="120"/>
+    <text class="mono boxTitle" x="350" y="278">ATTACKER PAGE · ANY ORIGIN</text>
+    <text class="mono body" x="350" y="316">the victim's entire contribution is one ordinary click</text>
+
+    <path d="M1100 350V405" stroke="#f97316" stroke-width="4" marker-end="url(#arrow)"/>
+    <text class="mono accent" x="1140" y="388">window.open()</text>
+
+    <rect class="box" x="310" y="420" width="1580" height="150"/>
+    <text class="mono boxTitle" x="350" y="468">TOP-LEVEL APP-PROXY POPUP</text>
+    <text class="mono body" x="350" y="506">https://&lt;merchant-domain&gt;/apps/pdf-viewer-real3d-flipbook/flipbook</text>
+    <text class="mono good" x="350" y="544">eligible SameSite=Lax cookies attach to the navigation</text>
+
+    <path d="M1100 570V625" stroke="#f97316" stroke-width="4" marker-end="url(#arrow)"/>
+    <text class="mono accent" x="1140" y="608">postMessage { type, url }</text>
+
+    <rect class="box" x="310" y="640" width="1580" height="180"/>
+    <text class="mono boxTitle" x="350" y="688">WINDOW MESSAGE LISTENER</text>
+    <text class="mono body" x="350" y="727">accepts the message and dispatches print, download, or openUrl</text>
+    <text class="mono miss" x="350" y="772">✕ event.origin</text>
+    <text class="mono miss" x="610" y="772">✕ event.source</text>
+    <text class="mono miss" x="870" y="772">✕ URL parser</text>
+    <text class="mono miss" x="1130" y="772">✕ iframe sandbox</text>
+
+    <path d="M1100 820V875" stroke="#f97316" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect class="dash" x="310" y="890" width="1580" height="115"/>
+    <text class="mono boxTitle" x="350" y="938">ONLY GUARD · STRING ENDS IN .pdf</text>
+    <text class="mono body" x="350" y="978">the suffix passes even when the URL scheme is executable</text>
+
+    <path d="M1100 1005V1060" stroke="#f97316" stroke-width="4" marker-end="url(#arrow)"/>
+
+    <rect class="hot" x="310" y="1075" width="1580" height="125"/>
+    <text class="mono boxTitle" x="350" y="1123">UNSANDBOXED IFRAME · iframe.src = message.url</text>
+    <text class="mono body" x="350" y="1162">script executes in the merchant storefront origin</text>
+    <text class="mono small" x="350" y="1192">non-HttpOnly cookies · authenticated /cart.js · cart mutation · DOM control</text>
+  </g>
+
+  <text class="mono micro" x="1690" y="1260">SALADIN.SU · CASE FILE 08</text>
+</svg>
