@@ -1,6 +1,5 @@
 interface AnalyticsClient {
   init: (key: string, options: Record<string, unknown>) => void;
-  capture: (event: string, properties?: Record<string, unknown>) => void;
 }
 
 const POSTHOG_KEY = import.meta.env.VITE_POSTHOG_KEY;
@@ -50,10 +49,4 @@ function runWhenIdle(task: () => void): void {
 export function initAnalytics(): void {
   if (!POSTHOG_KEY) return;
   runWhenIdle(() => { void loadAnalytics(); });
-}
-
-/** Events are best-effort and must never enter the rendering critical path. */
-export function captureEvent(event: string, properties?: Record<string, unknown>): void {
-  if (!POSTHOG_KEY) return;
-  void loadAnalytics().then((posthog) => posthog?.capture(event, properties));
 }

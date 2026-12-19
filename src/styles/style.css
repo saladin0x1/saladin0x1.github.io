@@ -366,114 +366,6 @@ body::before {
     color: var(--text-secondary);
 }
 
-/* Track/Music Display (Shared) */
-.track-container {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    height: 100%;
-}
-
-.track-art,
-.track-art-placeholder {
-    width: 40px;
-    height: 40px;
-    background: #0a0a0a;
-    border: 1px solid #333;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.track-art img {
-    width: 100%;
-    height: 100%;
-    opacity: 0.8;
-}
-
-.track-disc {
-    width: 12px;
-    height: 12px;
-    border: 1px solid var(--text-ghost);
-    border-radius: 50%;
-    opacity: 0.5;
-}
-
-.track-info {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    flex: 1;
-    min-width: 0;
-}
-
-.track-info--playing {
-    flex: 1;
-    overflow: hidden;
-    gap: 4px;
-    min-width: 0;
-    width: 100%;
-}
-
-.track-label {
-    font-size: 12px;
-    color: var(--text-faint);
-    letter-spacing: 0.5px;
-    font-weight: bold;
-    white-space: nowrap;
-    min-width: 0;
-}
-
-.track-label--error {
-    color: #fff;
-}
-
-.track-status {
-    font-size: 12px;
-    color: var(--text-ghost);
-    white-space: nowrap;
-    min-width: 0;
-}
-
-.marquee-container {
-    mask-image: linear-gradient(to right, black 0%, black 95%, transparent 100%);
-}
-
-.track-status--error {
-    color: #bbb;
-}
-
-.track-title {
-    font-size: 13px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: #c0c0c0;
-}
-
-.track-artist {
-    font-size: 12px;
-    color: #777;
-}
-
-/* Nav Widget */
-.nav-item {
-    font-size: 13px;
-    white-space: nowrap;
-    overflow: hidden;
-    color: var(--text-dim);
-    line-height: 1.4;
-    transition: all 0.2s ease;
-    cursor: pointer;
-    padding: 4px 0;
-}
-
-.nav-item:hover {
-    color: var(--text-primary);
-    padding-left: 8px;
-}
-
 /* Social Grid */
 .btn-grid {
     display: grid;
@@ -676,16 +568,8 @@ body::before {
     }
 
     .status-row,
-    .track-title,
-    .nav-item,
     .btn-sq {
         font-size: 14px;
-    }
-
-    .track-art,
-    .track-art-placeholder {
-        width: 44px;
-        height: 44px;
     }
 
     .btn-sq {
@@ -737,34 +621,21 @@ body::before {
         width: 100%;
     }
 
-    /* 3. Frequency/Last.fm */
-    .frequency-widget {
+    /* 3. Research outputs */
+    .research-widget {
         order: 3;
         width: 100%;
     }
 
-    /* 4. Research outputs (old reserved slot) — integer renumber, order: 3.5
-       is invalid CSS (order takes integers) and silently drops to 0 */
-    .research-widget {
+    /* 4. Social Grid */
+    .social-widget {
         order: 4;
         width: 100%;
     }
 
-    /* 5. Social Grid */
-    .social-widget {
-        order: 5;
-        width: 100%;
-    }
-
-    /* 6. Nav */
-    .nav-widget {
-        order: 6;
-        width: 100%;
-    }
-
-    /* 7. Content blocks */
+    /* 5. Content blocks */
     .content-block {
-        order: 7;
+        order: 5;
         width: 100%;
         height: 150px;
         overflow: hidden;
@@ -778,15 +649,15 @@ body::before {
         padding-left: 0;
     }
 
-    /* 8. Bottom filler */
+    /* 6. Bottom filler */
     .bottom-filler {
-        order: 8;
+        order: 6;
         width: 100%;
         min-height: 150px;
     }
 
     .footer {
-        order: 9;
+        order: 7;
         width: 100%;
         text-align: center;
         margin-top: 10px;
@@ -831,11 +702,6 @@ body::before {
 
     .status-row {
         font-size: 11px;
-    }
-
-    .nav-item {
-        font-size: 12px;
-        padding: 3px 0;
     }
 
     .btn-sq {

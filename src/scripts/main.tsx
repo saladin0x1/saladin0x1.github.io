@@ -3,7 +3,6 @@ import ReactDOM from 'react-dom/client';
 import { FaInstagram, FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { SiHackerone } from 'react-icons/si';
-import { getFrequency, FrequencyState } from './lastfm';
 import { initAnalytics } from './analytics';
 
 // Analytics is split from the startup bundle and loaded during browser idle.
@@ -11,7 +10,6 @@ initAnalytics();
 
 // --- Constants ---
 const BIRTHDAY = new Date('2003-09-29T00:00:00');
-const FREQUENCY_POLL_INTERVAL = 15000; // Responsive enough for scrobbles; halves background traffic
 
 interface SocialLink {
   label: string;
@@ -26,8 +24,6 @@ const SOCIAL_LINKS: SocialLink[] = [
   { label: 'INSTA', url: 'https://instagram.com/selouali01', icon: FaInstagram },
   { label: 'X', url: 'https://x.com/selouali01', icon: FaXTwitter },
 ];
-
-// Status generation lives in soul.ts (corpus + lyrics + ghost markov).
 
 // --- Hooks ---
 
@@ -54,49 +50,6 @@ function useUptime(birthDate: Date): string {
   }, [birthDate]);
 
   return uptime;
-}
-
-function useFrequency(pollInterval: number): FrequencyState {
-  const [state, setState] = useState<FrequencyState>({
-    isPlaying: false,
-    track: '',
-    artist: '',
-    art: '',
-    url: '',
-    status: 'loading',
-  });
-
-  useEffect(() => {
-    let isMounted = true;
-    let intervalId: number | undefined;
-
-    const fetchStatus = async () => {
-      if (document.visibilityState === 'hidden') return;
-      
-      const data = await getFrequency();
-      if (isMounted) setState(data);
-    };
-
-    fetchStatus();
-    intervalId = window.setInterval(fetchStatus, pollInterval);
-
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible') {
-        fetchStatus();
-        if (!intervalId) intervalId = window.setInterval(fetchStatus, pollInterval);
-      }
-    };
-
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-
-    return () => {
-      isMounted = false;
-      if (intervalId) clearInterval(intervalId);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
-  }, [pollInterval]);
-
-  return state;
 }
 
 // --- Components ---
@@ -166,22 +119,6 @@ const DashContainer = memo(function DashContainer({ lines, className = '' }: Das
     </div>
   );
 });
-
-// interface WorkEntry {
-//   name: string;
-//   detail: string;
-//   meta: string;
-//   url: string;
-// }
-
-// const SELECTED_WORK: WorkEntry[] = [
-//   { name: 'CVE-2025-53770', detail: 'SharePoint ToolShell exploit chain analysis', meta: 'RB 2025', url: 'https://github.com/saladin0x1/CVE-2025-53770' },
-//   { name: 'lws-toctou-poc', detail: 'TOCTOU race condition proof of concept', meta: 'C 2025', url: 'https://github.com/saladin0x1/lws-toctou-poc' },
-//   { name: 'malware-circus', detail: 'Fernet-encrypted malware dissection', meta: 'PY 2025', url: 'https://github.com/saladin0x1/MalwareCircusFernetDissection' },
-//   { name: 'rfc-rag', detail: 'Retrieval-augmented answers over the RFC corpus', meta: 'PY 2025', url: 'https://github.com/saladin0x1/rfc-rag' },
-//   { name: 'xray-server', detail: 'VLESS+Reality server against internet censorship', meta: 'OPS 2025', url: 'https://github.com/saladin0x1/xray-server' },
-//   { name: 'bobbi-the-watchdog', detail: 'Infrastructure watchdog automation', meta: 'PY 2025', url: 'https://github.com/saladin0x1/bobbi-the-watchdog' },
-// ];
 
 const ARTICLES = [
   {
@@ -724,7 +661,7 @@ function isSleepTime(): boolean {
   return hour >= 23 || hour < 6;
 }
 
-function StatusWidget({ freq }: { freq: FrequencyState }) {
+function StatusWidget() {
   const uptime = useUptime(BIRTHDAY);
   // Deterministic initial value keeps prerendered HTML hydration-safe.
   const [isNightTime, setIsNightTime] = useState(false);
@@ -736,14 +673,10 @@ function StatusWidget({ freq }: { freq: FrequencyState }) {
     return () => clearInterval(interval);
   }, []);
 
-  // SLEEPING only if: night time AND not actively scrobbling
-  const isScrobbling = freq.status === 'live';
-  const showSleeping = isNightTime && !isScrobbling;
-
   return (
     <div className="widget-box sm status-widget">
       <div className="status-row">
-        STATUS: {showSleeping ? (
+        STATUS: {isNightTime ? (
           <span className="status-sleeping">SLEEPING</span>
         ) : (
           <span className="status-online">ONLINE</span>
@@ -752,145 +685,6 @@ function StatusWidget({ freq }: { freq: FrequencyState }) {
       <div className="status-row">
         UPTIME: <span className="uptime-value">{uptime}</span>
       </div>
-    </div>
-  );
-}
-
-interface MarqueeProps {
-  text: string;
-  className?: string;
-}
-
-const Marquee = memo(function Marquee({ text, className = '' }: MarqueeProps) {
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const textRef = React.useRef<HTMLDivElement>(null);
-
-  // WAAPI marquee: measure once, animate on the COMPOSITOR thread.
-  // The old version setState'd every frame (React re-render at 60fps,
-  // main-thread saturation) — it froze the cat every time the status
-  // line scrolled. Same choreography: hold 3s -> scroll -> hold 2s -> loop.
-  useEffect(() => {
-    const el = textRef.current;
-    const box = containerRef.current;
-    if (!el || !box) return;
-
-    el.getAnimations().forEach((a) => a.cancel());
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const overflow = el.scrollWidth - box.offsetWidth;
-    if (overflow <= 0) {
-      el.style.transform = 'translate3d(0,0,0)';
-      // Short text still breathes: slide left-right inside the spare space
-      // (padding reserves the slack, so nothing ever clips).
-      const slack = Math.min(box.offsetWidth - el.scrollWidth - 4, 60);
-      if (!reduceMotion && slack >= 8) {
-        el.style.paddingLeft = `${slack}px`;
-        el.animate(
-          [
-            { transform: 'translate3d(0,0,0)' },
-            { transform: `translate3d(${-slack}px,0,0)`, offset: 0.5 },
-            { transform: 'translate3d(0,0,0)' },
-          ],
-          { duration: 7000, iterations: Infinity, easing: 'ease-in-out' }
-        );
-      } else {
-        el.style.paddingLeft = '2px';
-      }
-      return;
-    }
-    el.style.paddingLeft = '2px';
-
-    const HOLD_START = 3000;
-    const HOLD_END = 2000;
-    const SPEED = 0.4 * 16.7; // px per 16.7ms frame -> px/ms
-    const scrollMs = overflow / SPEED;
-    const totalMs = HOLD_START + scrollMs + HOLD_END;
-
-    el.animate(
-      [
-        { transform: 'translate3d(0,0,0)', offset: 0 },
-        { transform: 'translate3d(0,0,0)', offset: HOLD_START / totalMs },
-        { transform: `translate3d(${-overflow}px,0,0)`, offset: (HOLD_START + scrollMs) / totalMs },
-        { transform: `translate3d(${-overflow}px,0,0)`, offset: 1 },
-      ],
-      { duration: totalMs, iterations: Infinity, easing: 'linear' }
-    );
-  }, [text]);
-
-  return (
-    <div
-      ref={containerRef}
-      className={`marquee-container ${className}`}
-      style={{ overflow: 'hidden', width: '100%' }}
-    >
-      <div
-        ref={textRef}
-        style={{
-          whiteSpace: 'nowrap',
-          display: 'inline-block',
-          paddingLeft: '2px',
-          willChange: 'transform'
-        }}
-      >
-        {text}
-      </div>
-    </div>
-  );
-});
-
-function FrequencyWidget({ freq }: { freq: FrequencyState }) {
-  const [dynamicStatus, setDynamicStatus] = useState('STANDBY');
-
-  useEffect(() => {
-    if (freq.status === 'loading') return;
-
-    let cancelled = false;
-    // Corpus, lyrics logic, and AI reaction code are noncritical. Keep them
-    // out of the initial bundle and load only once Last.fm has answered.
-    import('./soul')
-      .then(({ resolveSignal }) => resolveSignal({
-        isActive: freq.status === 'live',
-        artist: freq.artist,
-        track: freq.track,
-      }))
-      .then((line) => { if (!cancelled) setDynamicStatus(line); })
-      .catch(() => { if (!cancelled) setDynamicStatus('STANDBY'); });
-    return () => { cancelled = true; };
-  }, [freq.status, freq.track, freq.artist]);
-
-  if (freq.status !== 'live') {
-    return (
-      <div className="widget-box sm frequency-widget">
-        <div className="track-container">
-          <div className="track-art-placeholder">
-            <div className="track-disc" />
-          </div>
-          <div className="track-info">
-            <div className="track-status">
-              <Marquee text={dynamicStatus} />
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Live mode - show current track
-  return (
-    <div className="widget-box sm frequency-widget">
-      <a href={freq.url} target="_blank" rel="noopener noreferrer" className="track-container" style={{ textDecoration: 'none' }}>
-        <div className="track-art">
-          {freq.art ? <img src={freq.art} alt="Cover" /> : <div className="track-disc" />}
-        </div>
-        <div className="track-info track-info--playing">
-          <div className="track-label" style={{ color: 'var(--accent-green)' }}>
-            <Marquee text={dynamicStatus} />
-          </div>
-          <div className="track-title" style={{ color: 'var(--text-primary)' }}>
-            {freq.track}
-          </div>
-          <div className="track-artist">{freq.artist}</div>
-        </div>
-      </a>
     </div>
   );
 }
@@ -997,14 +791,9 @@ function LeftColumn() {
 }
 
 function RightColumn() {
-  // One shared request: these widgets previously created two independent
-  // polling loops for the same Last.fm response.
-  const freq = useFrequency(FREQUENCY_POLL_INTERVAL);
-
   return (
-    <aside className="right-col" aria-label="Live status and links">
-      <StatusWidget freq={freq} />
-      <FrequencyWidget freq={freq} />
+    <aside className="right-col" aria-label="Status and links">
+      <StatusWidget />
       <ResearchWidget />
       <SocialGrid />
       <BottomFiller />
