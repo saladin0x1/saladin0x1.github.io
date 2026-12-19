@@ -16,8 +16,13 @@
     --text-dim: #888;
     --text-faint: #666;
     --text-ghost: #767676;
-    --accent-green: #00ff00;
+    --accent-green: #00ff41;
     --accent-orange: #f97316;
+
+    /* Graph-paper grid: one token drives every paper surface. */
+    --paper: linear-gradient(rgba(255, 255, 255, 0.05) 0.5px, transparent 0.5px),
+             linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0.5px, transparent 0.5px);
+    --paper-size: 10px 10px;
 }
 
 * {
@@ -89,10 +94,8 @@ body::before {
     height: 160px;
     border: 1px solid var(--wire);
     flex-shrink: 0;
-    background-image:
-        linear-gradient(rgba(255,255,255,0.05) 0.5px, transparent 0.5px),
-        linear-gradient(90deg, rgba(255,255,255,0.05) 0.5px, transparent 0.5px);
-    background-size: 10px 10px;
+    background-image: var(--paper);
+    background-size: var(--paper-size);
     transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
@@ -125,6 +128,22 @@ body::before {
     padding-top: 0;
     line-height: 1.6;
     font-size: 14px;
+    /* Measure cap: never let the column run past ~58 characters, on any
+       screen. Keeps the text a readable column instead of a runway. */
+    max-width: 58ch;
+}
+
+/* The bio's line breaks are authorial verse. Wide columns honor them as
+   real lines; narrow columns flow as prose so the browser wraps cleanly
+   instead of stacking manual breaks on top of auto-wraps. */
+.bio-text .verse {
+    display: inline;
+}
+
+@media (min-width: 1200px) {
+    .bio-text .verse {
+        display: block;
+    }
 }
 
 .bio-quote {
@@ -151,10 +170,8 @@ body::before {
     height: 300px;
     border: 1px solid var(--wire);
     overflow: hidden;
-    background-image:
-        linear-gradient(rgba(255,255,255,0.05) 0.5px, transparent 0.5px),
-        linear-gradient(90deg, rgba(255,255,255,0.05) 0.5px, transparent 0.5px);
-    background-size: 10px 10px;
+    background-image: var(--paper);
+    background-size: var(--paper-size);
     contain: layout paint;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -164,27 +181,32 @@ body::before {
     box-shadow: 0 0 30px rgba(255, 255, 255, 0.03);
 }
 
-.content-block:hover .dash-line {
-    color: var(--text-dim);
+/* Underscore filler: one empty node painted by a pseudo-element
+   (replaces the old 18 divs x 200 glyph characters, ~4.3KB per payload).
+   The stripe gradient gives the 8px dash / 9px gap rhythm of Space Mono
+   underscores; the mask keeps only a thin band at the bottom of each of
+   18 rows. Row height is content-height/18 so the field stretches like
+   the old flex space-between distribution, and the parent's graph-paper
+   grid stays visible between rows. */
+.dashfill {
+    --dash-color: var(--text-ghost);
+    position: relative;
 }
 
-/* Dash Container */
-.dash-wrapper {
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-    overflow: hidden;
+.dashfill::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    background-image: repeating-linear-gradient(90deg, var(--dash-color) 0 8px, transparent 8px 17px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0 calc(100% - 2px), #000 calc(100% - 2px));
+    -webkit-mask-size: 100% calc(100% / 18);
+    mask-image: linear-gradient(180deg, transparent 0 calc(100% - 2px), #000 calc(100% - 2px));
+    mask-size: 100% calc(100% / 18);
+    mask-repeat: repeat;
 }
 
-.dash-line {
-    color: var(--text-ghost);
-    font-size: 14px;
-    line-height: 1;
-    overflow: hidden;
-    white-space: nowrap;
-    transition: color 0.3s ease;
+.content-block.dashfill:hover {
+    --dash-color: var(--text-dim);
 }
 
 /* Selected Work */
@@ -315,10 +337,8 @@ body::before {
 .widget-box {
     border: 1px solid var(--wire);
     padding: 15px;
-    background-image:
-        linear-gradient(rgba(255,255,255,0.05) 0.5px, transparent 0.5px),
-        linear-gradient(90deg, rgba(255,255,255,0.05) 0.5px, transparent 0.5px);
-    background-size: 10px 10px;
+    background-image: var(--paper);
+    background-size: var(--paper-size);
     contain: layout paint;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
     /* Strict containment */
@@ -345,14 +365,15 @@ body::before {
 
 /* Status Widget */
 .status-row {
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.35;
     color: var(--text-muted);
-    margin-bottom: 6px;
+    margin-bottom: 4px;
 }
 
 .status-online {
     color: var(--accent-green);
-    text-shadow: 0 0 5px rgba(0, 255, 0, 0.2);
+    text-shadow: 0 0 6px rgba(0, 255, 65, 0.12);
     font-weight: bold;
 }
 
@@ -364,6 +385,62 @@ body::before {
 
 .uptime-value {
     color: var(--text-secondary);
+    /* Fixed-width digits: no reflow on the per-second tick. No-op while
+       the stack is monospace; guards any future proportional font. */
+    font-variant-numeric: tabular-nums;
+}
+
+/* Track box, parked state. The live scrobble widget is offline until
+   Last.fm read access is restored; only the shell remains, with no
+   polling and no calls to the dead endpoint. */
+.track-container {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    height: 100%;
+}
+
+.track-art-placeholder {
+    width: 40px;
+    height: 40px;
+    background: #0a0a0a;
+    border: 1px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.track-art-placeholder svg {
+    width: 18px;
+    height: 18px;
+    color: var(--text-ghost);
+    opacity: 0.55;
+}
+
+.track-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+}
+
+.track-label {
+    font-size: 12px;
+    color: var(--text-faint);
+    letter-spacing: 0.5px;
+    font-weight: bold;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.track-status {
+    font-size: 12px;
+    color: var(--text-ghost);
+    white-space: nowrap;
+    min-width: 0;
+    letter-spacing: 0.5px;
 }
 
 /* Social Grid */
@@ -407,10 +484,300 @@ body::before {
     height: 18px;
 }
 
+/* Keyboard focus: ring on the button face — the <a> is the focusable
+   element, .btn-sq is what the eye tracks. */
+.social-link:focus-visible .btn-sq {
+    outline: 1px solid var(--accent-green);
+    outline-offset: 3px;
+    border-color: var(--accent-green);
+}
+
+/* Spider jar: donation scene. Coins are dropped by hand (click/Enter);
+   payment controls open PayPal or the USDC payment sheet. */
+.jar-svg {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+}
+
+.jar-svg:focus-visible {
+    outline: 1px solid var(--accent-green);
+    outline-offset: 3px;
+}
+
+.jar-sway {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+    animation: jar-sway 4.5s ease-in-out infinite;
+}
+
+.jar-startle {
+    animation: jar-startle 600ms ease-out;
+}
+
+.jar-coin {
+    fill: rgba(0, 255, 65, 0.14);
+    stroke: var(--accent-green);
+    stroke-width: 0.8;
+    animation: coin-drop 640ms cubic-bezier(0.25, 0.6, 0.35, 1) both;
+}
+
+.jar-links {
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.5px;
+}
+
+.jar-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.jar-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 34px;
+    border: 1px solid var(--wire);
+    font-size: 12px;
+    color: #bbb;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.jar-tile svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+}
+
+button.jar-tile {
+    appearance: none;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.jar-tile:hover {
+    border-color: #fff;
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.jar-tile:focus-visible {
+    outline: 1px solid var(--accent-green);
+    outline-offset: 3px;
+    border-color: var(--accent-green);
+}
+
+/* Crypto payment sheet. The QR asset itself stays untouched by CSS so
+   phone scanners receive the exact black/white pixels in the PNG. */
+.crypto-modal {
+    width: min(400px, 90vw);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.crypto-modal-topline {
+    display: grid;
+    grid-template-columns: 28px 1fr 28px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.crypto-modal-topline .modal-header {
+    grid-column: 2;
+    margin: 0;
+}
+
+.crypto-close {
+    grid-column: 3;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--wire);
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.crypto-close:hover,
+.crypto-close:focus-visible,
+.crypto-copy:hover,
+.crypto-copy:focus-visible {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+    outline: none;
+}
+
+.crypto-qr-panel,
+.crypto-wallet {
+    border: 1px solid var(--wire);
+    padding: 14px;
+}
+
+.crypto-label,
+.crypto-hint,
+.crypto-fact span {
+    color: var(--text-faint);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.crypto-label {
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.crypto-qr-panel img {
+    display: block;
+    width: min(260px, 100%);
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid var(--wire);
+    background: #000;
+}
+
+.crypto-hint {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.crypto-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: var(--text-ghost);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.crypto-divider::before,
+.crypto-divider::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--wire);
+}
+
+.crypto-wallet {
+    display: grid;
+    gap: 10px;
+}
+
+.crypto-fact {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+}
+
+.crypto-fact strong {
+    color: var(--text-secondary);
+    font-weight: normal;
+    text-align: right;
+}
+
+.crypto-address {
+    padding: 10px;
+    border: 1px solid var(--wire);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+.crypto-address-edge {
+    color: var(--accent-green);
+    text-shadow: 0 0 6px rgba(0, 255, 65, 0.35);
+}
+
+.crypto-copy {
+    height: 34px;
+    border: 1px solid var(--wire);
+    background: transparent;
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+/* Research equipment and time not yet acquired. */
+.wishlist-widget {
+    gap: 10px;
+}
+
+.wishlist-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.wishlist-marker {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--text-ghost);
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.wishlist-name {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.wishlist-detail {
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-top: 2px;
+}
+
+@keyframes jar-sway {
+    0%, 100% { transform: rotate(0deg); }
+    30% { transform: rotate(2.6deg); }
+    70% { transform: rotate(-2.6deg); }
+}
+
+@keyframes jar-startle {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.4) rotate(6deg); }
+    60% { transform: scale(0.92) rotate(-5deg); }
+    100% { transform: scale(1); }
+}
+
+@keyframes coin-drop {
+    0% { transform: translateY(var(--from, -70px)); opacity: 0; }
+    15% { opacity: 1; }
+    58% { transform: translateY(0); }
+    72% { transform: translateY(-4.5px); }
+    84% { transform: translateY(0); }
+    92% { transform: translateY(-1.2px); }
+    100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jar-sway,
+    .jar-coin {
+        animation: none;
+    }
+}
+
 /* Bottom Filler */
 .bottom-filler {
     flex: 1;
-    min-height: 400px;
+    min-height: 150px;
 }
 
 /* Footer */
@@ -423,10 +790,7 @@ body::before {
 /* Modal */
 .modal-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background: rgba(0, 0, 0, 0.95);
     display: flex;
     align-items: center;
@@ -440,10 +804,8 @@ body::before {
     padding: 20px;
     min-width: 280px;
     max-width: 90%;
-    background-image:
-        linear-gradient(rgba(255,255,255,0.05) 0.5px, transparent 0.5px),
-        linear-gradient(90deg, rgba(255,255,255,0.05) 0.5px, transparent 0.5px);
-    background-size: 10px 10px;
+    background-image: var(--paper);
+    background-size: var(--paper-size);
 }
 
 .modal-header {
@@ -477,6 +839,12 @@ body::before {
     color: #fff;
     background-color: rgba(255, 255, 255, 0.05);
     box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.modal-option:focus-visible {
+    outline: 1px solid var(--accent-green);
+    outline-offset: 3px;
+    border-color: var(--accent-green);
 }
 
 .modal-option-label {
@@ -567,9 +935,13 @@ body::before {
         min-height: 132px;
     }
 
-    .status-row,
     .btn-sq {
         font-size: 14px;
+    }
+
+    .track-art-placeholder {
+        width: 44px;
+        height: 44px;
     }
 
     .btn-sq {
@@ -577,7 +949,7 @@ body::before {
     }
 
     .bottom-filler {
-        min-height: 440px;
+        min-height: 150px;
     }
 
     .footer {
@@ -621,21 +993,39 @@ body::before {
         width: 100%;
     }
 
-    /* 3. Research outputs */
-    .research-widget {
+    /* 3. Scrobble widget (parked) */
+    .frequency-widget {
         order: 3;
         width: 100%;
     }
 
-    /* 4. Social Grid */
-    .social-widget {
+    /* 4. Research outputs */
+    .research-widget {
         order: 4;
         width: 100%;
     }
 
-    /* 5. Content blocks */
-    .content-block {
+    /* 5. Social Grid */
+    .social-widget {
         order: 5;
+        width: 100%;
+    }
+
+    /* 6. Spider jar */
+    .spider-jar {
+        order: 6;
+        width: 100%;
+    }
+
+    /* 7. Wishlist */
+    .wishlist-widget {
+        order: 7;
+        width: 100%;
+    }
+
+    /* 8. Content blocks */
+    .content-block {
+        order: 8;
         width: 100%;
         height: 150px;
         overflow: hidden;
@@ -645,19 +1035,32 @@ body::before {
         height: auto;
     }
 
+    /* Blog rows: name + meta never fit side by side at 340px, so the
+       meta becomes a second ledger line, indented under the name. */
+    .work-line {
+        flex-wrap: wrap;
+        row-gap: 3px;
+    }
+
+    .work-meta {
+        flex-basis: 100%;
+        margin-left: 23px;
+        white-space: normal;
+    }
+
     .work-detail {
         padding-left: 0;
     }
 
-    /* 6. Bottom filler */
+    /* 9. Bottom filler */
     .bottom-filler {
-        order: 6;
+        order: 9;
         width: 100%;
         min-height: 150px;
     }
 
     .footer {
-        order: 7;
+        order: 10;
         width: 100%;
         text-align: center;
         margin-top: 10px;
@@ -677,6 +1080,13 @@ body::before {
         text-align: center;
     }
 
+    /* Body text reads left-aligned once it wraps; centered paragraphs
+       go ragged on both sides. Name, role and quote stay centered. */
+    .bio-heading,
+    .bio-text {
+        text-align: left;
+    }
+
     .bio-name {
         font-size: 16px;
     }
@@ -689,7 +1099,7 @@ body::before {
     }
 
     .widget-box.sm {
-        height: 60px;
+        height: 64px;
     }
 
     .widget-box.md {
@@ -702,6 +1112,11 @@ body::before {
 
     .status-row {
         font-size: 11px;
+        line-height: 1.35;
+    }
+
+    .modal-option-value {
+        font-size: 12px;
     }
 
     .btn-sq {
@@ -713,13 +1128,8 @@ body::before {
         gap: 8px;
     }
 
-    .dash-wrapper {
-        padding: 10px;
-    }
-
-    .dash-line {
-        font-size: 12px;
-        width: 100%;
+    .dashfill::before {
+        inset: 10px;
     }
 
     .reading-corner {

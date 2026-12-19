@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useMemo, memo } from 'react';
+import React, { useState, useEffect, useRef, memo } from 'react';
 import ReactDOM from 'react-dom/client';
-import { FaInstagram, FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
+import { FaInstagram, FaLinkedin, FaGithub, FaEnvelope, FaPaypal } from 'react-icons/fa';
+import { FiDisc } from 'react-icons/fi';
 import { FaXTwitter } from 'react-icons/fa6';
-import { SiHackerone } from 'react-icons/si';
+import { SiCircle, SiHackerone } from 'react-icons/si';
 import { initAnalytics } from './analytics';
 
 // Analytics is split from the startup bundle and loaded during browser idle.
@@ -52,6 +53,22 @@ function useUptime(birthDate: Date): string {
   return uptime;
 }
 
+function useDialogFocus<T extends HTMLElement>(isOpen: boolean, onClose: () => void) {
+  const initialFocusRef = useRef<T>(null);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    initialFocusRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
+  return initialFocusRef;
+}
+
 // --- Components ---
 
 const Avatar = memo(function Avatar({ lampOn }: { lampOn: boolean }) {
@@ -78,12 +95,12 @@ const Bio = memo(function Bio() {
       <p className="bio-quote">"Illusion is the first of all pleasures - Voltaire".</p>
       <h2 className="bio-heading">Who am I?</h2>
       <p className="bio-text">
-        Part-time {age}-year-old, also stuck between fleeting desires<br />
-        and a yet unproven vision of who I should be.
+        <span className="verse">Part-time {age}-year-old, also stuck between fleeting desires</span>{' '}
+        <span className="verse">and a yet unproven vision of who I should be.</span>
       </p>
       <p className="bio-text" style={{ marginTop: '12px' }}>
-        I've been told I live in the past,<br />
-        and my social life won't tell you otherwise.
+        <span className="verse">I've been told I live in the past,</span>{' '}
+        <span className="verse">and my social life won't tell you otherwise.</span>
       </p>
       <p className="bio-text" style={{ marginTop: '12px', fontStyle: 'italic', color: 'var(--text-muted)' }}>
         Reluctantly, I am here.
@@ -98,25 +115,6 @@ const ProfileRow = memo(function ProfileRow({ lampOn }: { lampOn: boolean }) {
       <Avatar lampOn={lampOn} />
       <Bio />
     </header>
-  );
-});
-
-interface DashContainerProps {
-  lines: number;
-  className?: string;
-}
-
-const DashContainer = memo(function DashContainer({ lines, className = '' }: DashContainerProps) {
-  const dashes = useMemo(() => '_ '.repeat(200), []);
-
-  return (
-    <div className={`content-block ${className}`}>
-      <div className="dash-wrapper">
-        {Array.from({ length: lines }, (_, i) => (
-          <div key={i} className="dash-line">{dashes}</div>
-        ))}
-      </div>
-    </div>
   );
 });
 
@@ -689,6 +687,243 @@ function StatusWidget() {
   );
 }
 
+// Listening widget, parked. Last.fm gated its read API behind Pro on
+// 2026-12-01, so the live scrobble feed stays offline until access is
+// sorted upstream. The box remains as an honest marker: no polling,
+// no calls to the dead endpoint.
+const FrequencyWidget = memo(function FrequencyWidget() {
+  return (
+    <div
+      className="widget-box sm frequency-widget"
+      title="Last.fm read API is Pro-gated since Dec 2026. Live feed returns when access is restored."
+    >
+      <div className="track-container">
+        <div className="track-art-placeholder">
+          <FiDisc aria-hidden="true" />
+        </div>
+        <div className="track-info">
+          <div className="track-label">LAST.FM</div>
+          <div className="track-status">MAINTENANCE</div>
+        </div>
+      </div>
+    </div>
+  );
+});
+
+const USDC_ADDRESS = '0x1b5f469149ca8118cd8f1c4ec2265fda9e7a8cd6';
+
+const CryptoModal = memo(function CryptoModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const closeButtonRef = useDialogFocus<HTMLButtonElement>(isOpen, onClose);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) setCopied(false);
+  }, [isOpen]);
+
+  const copyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(USDC_ADDRESS);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  if (!isOpen) return null;
+
+  return (
+    <div
+      className="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="crypto-modal-header"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      <div className="modal-content crypto-modal">
+        <div className="crypto-modal-topline">
+          <div className="modal-header" id="crypto-modal-header">CRYPTO</div>
+          <button ref={closeButtonRef} className="crypto-close" type="button" onClick={onClose} aria-label="Close crypto payment details">×</button>
+        </div>
+
+        <section className="crypto-qr-panel" aria-labelledby="binance-pay-label">
+          <div className="crypto-label" id="binance-pay-label">BINANCE PAY QR</div>
+          <img src="/binance-pay-qr.png" width="660" height="660" alt="Binance Pay QR code for saladin0x1" />
+          <div className="crypto-hint">scan with the Binance app</div>
+        </section>
+
+        <div className="crypto-divider"><span>OR SEND DIRECTLY</span></div>
+
+        <section className="crypto-wallet" aria-label="Direct USDC transfer details">
+          <div className="crypto-fact"><span>ASSET</span><strong>USDC ONLY</strong></div>
+          <div className="crypto-fact"><span>NETWORK</span><strong>BNB SMART CHAIN · BEP20</strong></div>
+          <code className="crypto-address">
+            <span className="crypto-address-edge">{USDC_ADDRESS.slice(0, 6)}</span>
+            {USDC_ADDRESS.slice(6, -6)}
+            <span className="crypto-address-edge">{USDC_ADDRESS.slice(-6)}</span>
+          </code>
+          <button className="crypto-copy" type="button" onClick={copyAddress}>{copied ? 'COPIED' : 'COPY ADDRESS'}</button>
+        </section>
+      </div>
+    </div>
+  );
+});
+
+// Spider jar: clicking the jar drops a coin for the resident spider. The
+// payment tiles open PayPal or the QR plus direct USDC transfer details.
+const SpiderJarWidget = memo(function SpiderJarWidget() {
+  const MAX_COINS = 12;
+  const [coins, setCoins] = useState<{ id: number; x: number; y: number }[]>([]);
+  const [startled, setStartled] = useState(false);
+  const [isCryptoOpen, setIsCryptoOpen] = useState(false);
+  const startleTimer = useRef<number | undefined>(undefined);
+  const cryptoTriggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => () => {
+    if (startleTimer.current) clearTimeout(startleTimer.current);
+  }, []);
+
+  const closeCryptoModal = () => {
+    setIsCryptoOpen(false);
+    cryptoTriggerRef.current?.focus();
+  };
+
+  const dropCoin = () => {
+    setStartled(true);
+    if (startleTimer.current) clearTimeout(startleTimer.current);
+    startleTimer.current = window.setTimeout(() => setStartled(false), 700);
+    setCoins((prev) => {
+      if (prev.length >= MAX_COINS) return prev;
+      const id = prev.length === 0 ? 1 : Math.max(...prev.map((c) => c.id)) + 1;
+      const x = 62 + Math.random() * 28;
+      const y = 71 - prev.length * 2.4;
+      return [...prev, { id, x, y }];
+    });
+  };
+
+  return (
+    <>
+      <div className="widget-box md spider-jar">
+      <h2 className="work-header">SPIDER JAR</h2>
+      <svg
+        viewBox="0 0 160 84"
+        className="jar-svg"
+        role="button"
+        tabIndex={0}
+        aria-label="Drop a coin into the spider jar"
+        onClick={dropCoin}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            dropCoin();
+          }
+        }}
+      >
+        <defs>
+          <clipPath id="jar-interior-clip">
+            <path d="M52 13 V20 Q48 25 48 32 V68 Q48 76 56 76 H96 Q104 76 104 68 V32 Q104 25 100 20 V13 Z" />
+          </clipPath>
+        </defs>
+
+        {/* Mason jar: screw band with thread ridges, open mouth so
+            coins can enter, curved shoulder into the body, hairline glass */}
+        <path
+          d="M44 4H108 M44 4V13 M108 4V13 M44 13H52 M108 13H100 M52 13V20Q48 25 48 32V68Q48 76 56 76H96Q104 76 104 68V32Q104 25 100 20V13"
+          fill="none"
+          stroke="rgba(255,255,255,0.35)"
+          strokeWidth="1"
+        />
+        <path d="M47 7H105 M47 10H105" fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="0.5" />
+        <line x1="56" y1="36" x2="56" y2="52" stroke="rgba(255,255,255,0.09)" strokeWidth="1" />
+        <line x1="61" y1="58" x2="61" y2="70" stroke="rgba(255,255,255,0.07)" strokeWidth="1" />
+
+        {/* Corner-fan web: six supports and fifteen woven silk courses,
+            clipped to the jar interior so no strand crosses the glass. */}
+        <g clipPath="url(#jar-interior-clip)" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path
+            d="M91 29Q85 21 78 14 M91 29Q88 21 85 14 M91 29Q92 21 93 14 M91 29Q96 23 100 19 M91 29Q97 28 102.5 28 M91 29Q98 34 103 39"
+            stroke="rgba(255,255,255,0.21)"
+            strokeWidth="0.48"
+          />
+          <path
+            d="M86.3 23.6Q87.5 22.8 88.8 23.6Q90.2 22.8 91.7 23.6Q93.1 23.7 94.2 25.4Q95.4 26.6 95.1 28.6Q96 30.6 95.3 32.6 M84.2 21.2Q86 20.2 87.9 21.2Q89.9 20.1 92 21.2Q94 21.5 95.7 23.8Q97.2 25.7 97 28.5Q98 31.4 97.2 34.2 M82.2 18.8Q84.5 17.7 86.9 18.8Q89.6 17.6 92.4 18.8Q95 19.2 97.1 22.2Q99.1 24.7 98.8 28.3Q100.1 32.1 99.2 35.8 M80.1 16.4Q83 14.9 86 16.4Q89.2 14.8 92.7 16.4Q96 16.9 98.6 20.6Q101 23.7 100.7 28.2Q102.2 33 101.1 37.4"
+            stroke="rgba(255,255,255,0.17)"
+            strokeWidth="0.34"
+          />
+          <path
+            d="M87.4 24.8Q88.4 24.1 89.3 24.8Q90.4 24.1 91.6 24.8Q92.7 25 93.5 26.2Q94.4 27.2 94.3 28.7Q94.9 30 94.4 31.8 M85.3 22.4Q86.8 21.5 88.4 22.4Q90.1 21.4 91.9 22.4Q93.5 22.7 95 24.6Q96.3 26.2 96.1 28.6Q97 31 96.3 33.4 M83.2 20Q85.2 18.9 87.4 20Q89.7 18.8 92.2 20Q94.5 20.4 96.4 23Q98.1 25.2 97.9 28.4Q99 31.7 98.2 35 M81.1 17.6Q83.8 16.3 86.4 17.6Q89.4 16.2 92.5 17.6Q95.4 18.1 97.8 21.4Q100 24.2 99.7 28.2Q101.1 32.5 100.1 36.6"
+            stroke="rgba(255,255,255,0.11)"
+            strokeWidth="0.22"
+          />
+          <path
+            d="M86.8 24.2Q88 23.5 89.1 24.2Q90.3 23.4 91.6 24.2Q92.9 24.4 93.9 25.8Q94.8 27 94.7 28.7Q95.4 30.4 94.8 32.2 M85.8 23Q87.2 22.2 88.6 23Q90.1 22.1 91.8 23Q93.3 23.3 94.6 25Q95.8 26.4 95.6 28.6Q96.4 30.8 95.8 33 M84.8 21.8Q86.4 20.9 88.1 21.8Q90 20.8 92 21.8Q93.8 22.1 95.3 24.2Q96.7 25.9 96.5 28.5Q97.5 31.1 96.8 33.8 M83.7 20.6Q85.7 19.5 87.6 20.6Q89.8 19.4 92.1 20.6Q94.3 21 96 23.4Q97.7 25.4 97.4 28.4Q98.6 31.5 97.7 34.6 M82.7 19.4Q84.9 18.2 87.2 19.4Q89.6 18.1 92.3 19.4Q94.7 19.8 96.8 22.6Q98.6 24.9 98.4 28.4Q99.7 31.8 98.7 35.4 M81.6 18.2Q84.2 16.9 86.7 18.2Q89.5 16.8 92.4 18.2Q95.2 18.7 97.5 21.8Q99.6 24.4 99.3 28.3Q100.7 32.2 99.6 36.2 M80.6 17Q83.4 15.6 86.2 17Q89.4 15.5 92.6 17Q95.7 17.5 98.2 21Q100.5 23.9 100.2 28.2Q101.7 32.6 100.6 37"
+            stroke="rgba(255,255,255,0.1)"
+            strokeWidth="0.18"
+          />
+        </g>
+
+        {/* Spider on his thread, swaying; startles when a coin lands */}
+        <g className={`jar-sway${startled ? ' jar-startle' : ''}`}>
+          <line x1="76" y1="13" x2="76" y2="42" stroke="rgba(255,255,255,0.3)" strokeWidth="0.6" />
+          <g fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="0.7">
+            <circle cx="76" cy="46" r="3" fill="#0a0a0a" />
+            <path d="M73 45L69 42L66 44 M73 46L68 45L64 48 M73 47L69 48L65 51 M74 48L71 52L68 55 M79 45L83 42L86 44 M79 46L84 45L88 48 M79 47L83 48L87 51 M78 48L81 52L84 55" />
+          </g>
+        </g>
+
+        {/* Coins: dropped by hand, stacked from the jar floor */}
+        {coins.map((c) => (
+          <circle
+            key={c.id}
+            className="jar-coin"
+            cx={c.x}
+            cy={c.y}
+            r="3.4"
+            style={{ '--from': `${-(c.y + 14)}px` } as React.CSSProperties}
+          />
+        ))}
+      </svg>
+      <div className="jar-links">click the jar · he keeps what lands</div>
+      <div className="jar-tiles">
+        <a className="jar-tile" href="https://paypal.me/saladin0x1" target="_blank" rel="noopener noreferrer">
+          <FaPaypal aria-hidden="true" />
+          <span>PAYPAL</span>
+        </a>
+        <button ref={cryptoTriggerRef} className="jar-tile" type="button" onClick={() => setIsCryptoOpen(true)}>
+          <SiCircle aria-hidden="true" />
+          <span>USDC</span>
+        </button>
+      </div>
+      </div>
+      <CryptoModal isOpen={isCryptoOpen} onClose={closeCryptoModal} />
+    </>
+  );
+});
+
+// Research wishlist.
+const WISHLIST_ITEMS = [
+  { name: 'RF bench', detail: 'shielding · SDRs · TX/RX hardware' },
+  { name: 'Apple test hardware', detail: 'Macs · devices across Apple platforms' },
+  { name: 'Android test hardware', detail: 'phones · debugging equipment' },
+  { name: 'Open-source time', detail: 'fixes · tools · upstream contributions' },
+];
+
+const WishlistWidget = memo(function WishlistWidget() {
+  return (
+    <div className="widget-box md wishlist-widget">
+      <h2 className="work-header">WISHLIST</h2>
+      {WISHLIST_ITEMS.map((item) => (
+        <div key={item.name} className="wishlist-item">
+          <span className="wishlist-marker" aria-hidden="true"></span>
+          <div>
+            <div className="wishlist-name">{item.name}</div>
+            <div className="wishlist-detail">{item.detail}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+});
+
 // State of Sec Morocco 2026: the project row goes to stateofsec.ma,
 // the two outputs under it go to their Zenodo DOIs.
 const RESEARCH_SITE_URL = 'https://stateofsec.ma';
@@ -716,15 +951,26 @@ const ResearchWidget = memo(function ResearchWidget() {
   );
 });
 
+// Email picker: Esc and backdrop close; focus moves to the first option on
+// open and returns to the MAIL trigger on close, so keyboard users never
+// lose their place. Dialog semantics per WAI-ARIA.
 const EmailModal = memo(function EmailModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const firstOptionRef = useDialogFocus<HTMLAnchorElement>(isOpen, onClose);
+
   if (!isOpen) return null;
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content" onClick={e => e.stopPropagation()}>
-        <div className="modal-header">SELECT EMAIL TYPE</div>
+    <div
+      className="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="email-modal-header"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+    >
+      <div className="modal-content">
+        <div className="modal-header" id="email-modal-header">SELECT EMAIL TYPE</div>
         <div className="modal-options">
-          <a href="mailto:0x1@saladin.su" className="modal-option">
+          <a ref={firstOptionRef} href="mailto:0x1@saladin.su" className="modal-option">
             <div className="modal-option-label">PERSONAL</div>
             <div className="modal-option-value">0x1@saladin.su</div>
           </a>
@@ -740,6 +986,12 @@ const EmailModal = memo(function EmailModal({ isOpen, onClose }: { isOpen: boole
 
 const SocialGrid = memo(function SocialGrid() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const mailRef = useRef<HTMLAnchorElement>(null);
+  const closeMailModal = () => {
+    setIsModalOpen(false);
+    // Return focus to the trigger so the tab order never resets.
+    mailRef.current?.focus();
+  };
 
   return (
     <>
@@ -750,6 +1002,7 @@ const SocialGrid = memo(function SocialGrid() {
             return (
               <a
                 key={index}
+                ref={isMail ? mailRef : undefined}
                 href={social.url}
                 target={isMail ? undefined : '_blank'}
                 rel={isMail ? undefined : 'noopener noreferrer'}
@@ -766,13 +1019,15 @@ const SocialGrid = memo(function SocialGrid() {
           })}
         </div>
       </div>
-      <EmailModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <EmailModal isOpen={isModalOpen} onClose={closeMailModal} />
     </>
   );
 });
 
+// Decorative underscore field: one node, CSS gradient (see .dashfill).
+// Same look as the old 18 divs of "_ " text at zero text bytes.
 const BottomFiller = memo(function BottomFiller() {
-  return <DashContainer lines={18} className="bottom-filler" />;
+  return <div className="content-block bottom-filler dashfill" aria-hidden="true" />;
 });
 
 const Footer = memo(function Footer() {
@@ -794,8 +1049,11 @@ function RightColumn() {
   return (
     <aside className="right-col" aria-label="Status and links">
       <StatusWidget />
+      <FrequencyWidget />
       <ResearchWidget />
       <SocialGrid />
+      <SpiderJarWidget />
+      <WishlistWidget />
       <BottomFiller />
       <Footer />
     </aside>
