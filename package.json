@@ -15,11 +15,10 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "typescript": "^6.0.2",
-    "vite": "^6.2.0",
-    "wrangler": "^4.54.0"
+    "vite": "^6.4.6"
   },
   "dependencies": {
-    "posthog-js": "^1.324.1",
+    "posthog-js": "^1.466.2",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-icons": "^5.5.0"
